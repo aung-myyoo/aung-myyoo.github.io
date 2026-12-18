@@ -5,138 +5,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aung Myo Thet | Portfolio</title>
 <meta name="description" content="Aung Myo Thet, BSc Computer Science student at Queen Mary, University of London. Java, SQL and web projects.">
+<meta name="theme-color" content="#14284b">
 <style>
   :root {
-    --bg: #f4f7f9; --surface: #ffffff; --surface2: #eaf0f4; --text: #0b1218; --muted: #55646f;
-    --line: #d5dee5; --accent: #0b7f74; --accent2: #b86e00; --on-accent: #ffffff; --glow: rgba(11,127,116,.14);
+    --bg: #f6f7f9; --surface: #ffffff; --surface2: #edf0f5; --text: #0f1b2d; --muted: #566478;
+    --line: #d8dee8; --accent: #1b3a6b; --accent2: #8a6a2f; --on-accent: #ffffff; --glow: rgba(27,58,107,.10);
     --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0a0f14; --surface: #111922; --surface2: #17212c; --text: #e8eef4; --muted: #8b9aa8;
-      --line: #1f2b38; --accent: #5eead4; --accent2: #f5b942; --on-accent: #06211e; --glow: rgba(94,234,212,.14); }
+    :root { --bg: #0a1220; --surface: #101a2e; --surface2: #16223a; --text: #e9eef6; --muted: #93a1b6;
+      --line: #1f2d47; --accent: #8fb2ee; --accent2: #d6b36a; --on-accent: #0a1426; --glow: rgba(143,178,238,.12); }
   }
   * { box-sizing: border-box; }
-  /* root size grows on big screens so everything scales with the display */
   html { font-size: clamp(16px, 0.3vw + 12.5px, 24px); scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 var(--sans); overflow-x: hidden; overflow-wrap: break-word; }
+  body:has(dialog[open]) { overflow: hidden; }
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(60rem 30rem at 85% -5%, var(--glow), transparent 70%), radial-gradient(40rem 25rem at -5% 30%, var(--glow), transparent 70%); }
   a { color: inherit; }
   svg { max-width: 100%; }
+  button { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   .wrap { width: 100%; max-width: 100rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 4rem); }
   .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: .5rem; background: var(--surface); padding: .4rem .8rem; z-index: 30; }
-  .mono { font-family: var(--mono); }
 
-  /* floating nav */
+  /* nav */
   .nav { position: sticky; top: .75rem; z-index: 20; padding: 0 clamp(.75rem, 3vw, 3rem); }
   .nav .bar { max-width: 100rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--line); border-radius: 999px; padding: .5rem .5rem .5rem 1.25rem; }
   .logo { display: flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
-  .logo i { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 .8rem var(--mono); font-style: normal; }
+  .logo i { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 .8rem var(--serif); font-style: normal; }
   .nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-size: .92rem; }
   .nav ul a { text-decoration: none; color: var(--muted); } .nav ul a:hover { color: var(--text); }
   .cta { text-decoration: none; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: .55rem 1.2rem; border-radius: 999px; font-size: .9rem; white-space: nowrap; }
-  .cta:hover { filter: brightness(1.08); }
+  .cta:hover { filter: brightness(1.1); }
 
   /* hero */
   .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-top: clamp(3rem, 9vw, 9rem); padding-bottom: clamp(3rem, 8vw, 8rem); }
   .tag { display: inline-flex; align-items: center; gap: .5rem; font: .8rem var(--mono); color: var(--accent); border: 1px solid var(--line); background: var(--surface); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.5rem; }
-  .tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
-  h1 { font-size: clamp(2.6rem, 6.2vw, 7rem); line-height: 1.02; letter-spacing: -.035em; margin: 0; font-weight: 800; }
-  h1 em { font-style: normal; color: var(--accent); }
+  .tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px var(--glow); }
+  h1, h2 { font-family: var(--serif); }
+  h1 { font-size: clamp(2.6rem, 6vw, 6.6rem); line-height: 1.04; letter-spacing: -.025em; margin: 0; font-weight: 700; }
+  h1 em { font-style: italic; color: var(--accent2); }
   .lead { color: var(--muted); font-size: clamp(1.05rem, .8vw + .8rem, 1.6rem); max-width: 38em; margin: 1.75rem 0 2.25rem; }
   .row { display: flex; gap: .75rem; flex-wrap: wrap; }
-  .btn { display: inline-block; max-width: 100%; text-align: center; overflow-wrap: anywhere; text-decoration: none; padding: .85rem 1.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: .95rem; transition: transform .15s, border-color .15s; }
+  .btn { display: inline-block; max-width: 100%; text-align: center; overflow-wrap: anywhere; text-decoration: none; padding: .85rem 1.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: .95rem; cursor: pointer; transition: transform .15s, border-color .15s; }
   .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
   .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
-  .code { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 1.5rem 4rem -1.5rem rgba(0,0,0,.35); font-family: var(--mono); font-size: clamp(.78rem, .35vw + .62rem, 1.1rem); }
+  .code { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 1.5rem 4rem -1.5rem rgba(10,20,40,.35); font-family: var(--mono); font-size: clamp(.78rem, .35vw + .62rem, 1.1rem); }
   .code .dots { display: flex; gap: .4rem; padding: .85rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface2); align-items: center; color: var(--muted); }
   .code .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); }
   .code .dots span { margin-left: .5rem; font-size: .85em; }
   .code pre { margin: 0; padding: 1.25rem 1.4rem; line-height: 1.8; overflow-x: auto; white-space: pre-wrap; }
   .k { color: var(--accent2); } .s { color: var(--accent); } .c { color: var(--muted); }
 
-  /* stats */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); overflow: hidden; }
   .stats div { padding: 1.5rem; border-right: 1px solid var(--line); }
   .stats div:last-child { border-right: 0; }
-  .stats b { display: block; font-size: clamp(1.8rem, 3vw, 3.4rem); letter-spacing: -.03em; line-height: 1.1; }
+  .stats b { display: block; font: 700 clamp(1.8rem, 3vw, 3.4rem)/1.1 var(--serif); letter-spacing: -.02em; }
   .stats span { color: var(--muted); font-size: .9rem; }
 
-  /* sections */
   section { padding: clamp(3.5rem, 8vw, 8rem) 0 0; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .eyebrow { font: .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .5rem; }
-  h2 { font-size: clamp(2rem, 4.2vw, 4.6rem); letter-spacing: -.03em; line-height: 1.05; margin: 0; font-weight: 800; }
+  .eyebrow { font: .8rem var(--mono); color: var(--accent2); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .5rem; }
+  h2 { font-size: clamp(2rem, 4vw, 4.2rem); letter-spacing: -.02em; line-height: 1.08; margin: 0; font-weight: 700; }
   h3 { margin: 0; letter-spacing: -.01em; }
   .sub { color: var(--muted); max-width: 34em; margin: 0; }
 
-  /* bento project grid */
+  /* project grid */
   .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(.75rem, 1.2vw, 1.5rem); }
-  .card { grid-column: span 4; background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.25rem, 2vw, 2.25rem); display: flex; flex-direction: column; gap: .9rem; position: relative; overflow: hidden; min-width: 0; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .card { grid-column: span 6; background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.25rem, 2vw, 2.25rem); display: flex; flex-direction: column; gap: .9rem; position: relative; overflow: hidden; min-width: 0; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .card.w7 { grid-column: span 7; } .card.w5 { grid-column: span 5; }
   .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 1.5rem 3rem -1.5rem var(--glow); }
-  .card.big { grid-column: span 7; } .card.mid { grid-column: span 5; }
   .card svg { width: 100%; height: auto; max-height: 11rem; aspect-ratio: 300 / 170; color: var(--text); }
-  .card.big svg { max-height: 14rem; }
-  .card .state { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); display: flex; align-items: center; gap: .5rem; }
-  .card .state.dev { color: var(--accent2); }
-  .card .state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
-  .card h3 { font-size: clamp(1.25rem, 1.4vw + .8rem, 2rem); }
+  .card.w7 svg { max-height: 13rem; }
+  .state { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); display: flex; align-items: center; gap: .5rem; }
+  .state.dev { color: var(--accent2); }
+  .state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+  .card h3 { font: 700 clamp(1.25rem, 1.3vw + .8rem, 1.9rem)/1.15 var(--serif); }
   .card p { margin: 0; color: var(--muted); }
-  .card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
   .card .foot { margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; border-top: 1px solid var(--line); font-size: .85rem; }
   .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
   .chip { font: .75rem var(--mono); padding: .2rem .7rem; border-radius: 999px; background: var(--surface2); color: var(--muted); }
-  .card a.go { font-weight: 700; text-decoration: none; color: var(--accent); white-space: nowrap; }
-  .card a.go::after { content: " →"; }
+  .how { background: none; border: 0; padding: 0; font-weight: 700; color: var(--accent); cursor: pointer; white-space: nowrap; }
+  .how::after { content: " →"; }
+  .card:hover .how { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* showcase dialog */
+  dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
+  dialog::backdrop { background: rgba(6,12,24,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: clamp(.5rem, 2vw, 2rem); }
+  .sheet { width: min(72rem, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: 0 2rem 6rem rgba(0,0,0,.45); animation: pop .25s ease both; overscroll-behavior: contain; }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .sheet-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .85rem 1.1rem; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .pager { font: .85rem var(--mono); color: var(--muted); }
+  .sbtns { display: flex; gap: .4rem; }
+  .sbtns button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface2); cursor: pointer; font-size: 1rem; }
+  .sbtns button:hover { border-color: var(--accent); }
+  .sbody { display: grid; grid-template-columns: .85fr 1.4fr; gap: clamp(1.25rem, 3vw, 3rem); padding: clamp(1.25rem, 3vw, 2.5rem); }
+  .side { display: flex; flex-direction: column; gap: 1rem; align-self: start; }
+  .side .art { background: var(--surface2); border-radius: 1rem; padding: 1.25rem; }
+  .side .art svg { width: 100%; height: auto; display: block; color: var(--text); }
+  .side h4 { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: .5rem 0 .4rem; font-weight: 400; }
+  .side .note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--accent2); padding-left: .8rem; margin: 0; }
+  .main h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); margin: .4rem 0 .75rem; }
+  .main .summary { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.75rem; }
+  .main h4 { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent2); margin: 1.75rem 0 .9rem; font-weight: 400; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; }
+  .steps li::before { content: counter(s); width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 700 .85rem var(--mono); }
+  .steps b { display: block; font-family: var(--serif); font-size: 1.1rem; }
+  .steps span { color: var(--muted); }
+  .feats { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .3rem; }
+  .sheet .row { margin-top: .25rem; }
+  .sheet .btn { padding: .6rem 1.2rem; font-size: .9rem; }
 
   /* timeline */
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); }
   .tl { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); display: grid; gap: 2rem; }
   .tl li { position: relative; }
-  .tl li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
-  .tl .when { font: .8rem var(--mono); color: var(--accent); }
-  .tl h3 { font-size: 1.25rem; margin: .15rem 0 .1rem; }
+  .tl li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px var(--glow); }
+  .tl .when { font: .8rem var(--mono); color: var(--accent2); }
+  .tl h3 { font: 700 1.25rem var(--serif); margin: .15rem 0 .1rem; }
   .tl .where { color: var(--muted); margin-bottom: .5rem; }
   .tl ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
   .col-title { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 1.5rem; }
 
-  /* skills */
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.75rem, 1.2vw, 1.5rem); }
   .skills > div { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem; }
-  .skills h3 { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 1rem; }
+  .skills h3 { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent2); margin-bottom: 1rem; }
   .skills .chips { gap: .5rem; } .skills .chip { font-size: .85rem; color: var(--text); padding: .3rem .85rem; }
 
-  /* contact */
   .contact { text-align: center; padding: clamp(3rem, 8vw, 8rem) 0; }
-  .contact a.mail { display: inline-block; font-size: clamp(1.4rem, 4.2vw, 5rem); font-weight: 800; letter-spacing: -.03em; text-decoration: none; margin: 1.25rem 0 2rem; border-bottom: .12em solid var(--accent); max-width: 100%; overflow-wrap: anywhere; }
+  .contact a.mail { display: inline-block; font: 700 clamp(1.4rem, 4vw, 4.6rem)/1.15 var(--serif); letter-spacing: -.02em; text-decoration: none; margin: 1.25rem 0 2rem; border-bottom: .08em solid var(--accent2); max-width: 100%; overflow-wrap: anywhere; }
   .contact a.mail:hover { color: var(--accent); }
   .contact .row { justify-content: center; }
   footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  footer a { text-decoration: none; margin-left: 1.25rem; } footer a:hover { color: var(--text); }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
 
   @media (max-width: 1000px) {
     .hero { grid-template-columns: 1fr; }
-    .card, .card.big, .card.mid { grid-column: span 6; }
-    .card.big { grid-column: span 12; }
+    .card, .card.w7, .card.w5 { grid-column: span 6; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .cols { grid-template-columns: 1fr; }
+    .cols, .sbody { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .nav ul { display: none; }
-    .card, .card.big, .card.mid { grid-column: span 12; }
-    footer a { margin: 0 1rem 0 0; }
+    .card, .card.w7, .card.w5 { grid-column: span 12; }
+    .overlay { padding: 0; } .sheet { border-radius: 0; min-height: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .card, .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .card, .btn, .sheet { transition: none; animation: none; } }
 </style>
 </head>
 <body>
@@ -180,7 +207,7 @@
   <div class="wrap">
     <div class="stats reveal">
       <div><b>4.15/5.0</b><span>Foundation programme GPA</span></div>
-      <div><b>5</b><span>Projects built</span></div>
+      <div><b>6</b><span>Projects built</span></div>
       <div><b>2 yrs</b><span>Leading teams in hospitality</span></div>
       <div><b>2028</b><span>Graduating, Queen Mary</span></div>
     </div>
@@ -190,70 +217,77 @@
     <div class="wrap">
       <div class="head">
         <div><p class="eyebrow">Selected work</p><h2>Things I've built</h2></div>
-        <p class="sub">Java and SQL applications, and small web apps. The first one is what I'm building right now.</p>
+        <p class="sub">Click any project to see how it works.</p>
       </div>
       <div class="bento">
 
-        <article class="card big">
+        <article class="card w7" data-id="luma" tabindex="0" role="button" aria-label="Luma: see how it works">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Study plan window with checked tasks and a chat bubble">
+            <rect x="24" y="16" width="190" height="138" rx="12"/><path d="M24 44h190"/><circle cx="40" cy="30" r="3"/><circle cx="54" cy="30" r="3"/><circle cx="68" cy="30" r="3"/>
+            <path d="M44 66l6 6 10-12" stroke="var(--accent2)"/><path d="M72 66h110"/><path d="M44 92l6 6 10-12" stroke="var(--accent2)"/><path d="M72 92h90"/><circle cx="52" cy="122" r="6"/><path d="M72 122h100"/>
+            <path d="M228 70h50a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-30l-14 12v-12h-6a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z" stroke="var(--accent)"/><path d="M240 86h36M240 98h22" stroke="var(--accent)"/>
+          </svg>
+          <span class="state">Completed · used daily</span>
+          <h3>Luma</h3>
+          <p>A private daily-learning platform I built for my own university modules. It plans each day, teaches through lessons, code challenges and quizzes, and has a built-in study assistant.</p>
+          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div><button class="how" tabindex="-1">How it works</button></div>
+        </article>
+
+        <article class="card w5" data-id="ops" tabindex="0" role="button" aria-label="Operations Management System: see how it works">
           <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calendar grid with a clock">
             <rect x="30" y="30" width="170" height="120" rx="10"/><path d="M30 62h170M70 30v-14M160 30v-14"/>
-            <path d="M52 86h24M92 86h24M132 86h24M52 112h24M92 112h24"/><circle cx="226" cy="118" r="38"/><path d="M226 96v22l16 10" stroke="var(--accent)"/>
+            <path d="M52 86h24M92 86h24M132 86h24M52 112h24M92 112h24"/><circle cx="226" cy="118" r="38"/><path d="M226 96v22l16 10" stroke="var(--accent2)"/>
           </svg>
           <span class="state dev">In development</span>
           <h3>Operations Management System</h3>
-          <p>A software application that improves hospitality operations and staff coordination, shaped by my own experience supervising restaurant teams.</p>
-          <ul><li>Scheduling, task management and operational tracking</li><li>Object-oriented design with database integration</li><li>Now building out scheduling and workflow features</li></ul>
-          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">OOP</span></div><a class="go" href="https://github.com/aung-myyoo">GitHub profile</a></div>
+          <p>Software that improves hospitality operations and staff coordination, shaped by my own time supervising restaurant teams.</p>
+          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">OOP</span></div><button class="how" tabindex="-1">How it works</button></div>
         </article>
 
-        <article class="card mid">
+        <article class="card w5" data-id="student" tabindex="0" role="button" aria-label="Student Management System: see how it works">
           <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Database cylinder with a record list">
             <ellipse cx="90" cy="40" rx="55" ry="16"/><path d="M35 40v80c0 9 25 16 55 16s55-7 55-16V40M35 80c0 9 25 16 55 16s55-7 55-16"/>
-            <path d="M180 50h90M180 80h90M180 110h60"/><circle cx="170" cy="50" r="2" fill="var(--accent)" stroke="var(--accent)"/><circle cx="170" cy="80" r="2" fill="var(--accent)" stroke="var(--accent)"/><circle cx="170" cy="110" r="2" fill="var(--accent)" stroke="var(--accent)"/>
+            <path d="M180 50h90M180 80h90M180 110h60"/><circle cx="170" cy="50" r="2" fill="var(--accent2)" stroke="var(--accent2)"/><circle cx="170" cy="80" r="2" fill="var(--accent2)" stroke="var(--accent2)"/><circle cx="170" cy="110" r="2" fill="var(--accent2)" stroke="var(--accent2)"/>
           </svg>
           <span class="state">Completed</span>
           <h3>Student Management System</h3>
           <p>A console-based application for managing student records from start to finish.</p>
-          <ul><li>Full CRUD operations backed by a SQL database</li><li>Object-oriented structure for maintainable code</li></ul>
-          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">CRUD</span></div><a class="go" href="https://github.com/aung-myyoo">GitHub profile</a></div>
+          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">CRUD</span></div><button class="how" tabindex="-1">How it works</button></div>
         </article>
 
-        <article class="card">
+        <article class="card w7" data-id="weather" tabindex="0" role="button" aria-label="Weather App: see how it works">
           <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sun behind a cloud">
-            <circle cx="110" cy="70" r="28" stroke="var(--accent)"/><path d="M110 22v10M62 70H52M76 36l7 7M144 36l-7 7"/>
+            <circle cx="110" cy="70" r="28" stroke="var(--accent2)"/><path d="M110 22v10M62 70H52M76 36l7 7M144 36l-7 7"/>
             <path d="M120 130h110a28 28 0 0 0 0-56 38 38 0 0 0-72 8 24 24 0 0 0-38 48z" fill="var(--surface)"/>
           </svg>
           <span class="state">Completed</span>
           <h3>Weather App</h3>
-          <p>Search by city for current conditions and a four-day forecast.</p>
-          <ul><li>Live data from the Open-Meteo API</li><li>Clean, responsive interface</li></ul>
-          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">API</span></div><a class="go" href="https://github.com/aung-myyoo/weather-app">Source</a></div>
+          <p>Search any city for current conditions and a four-day forecast, powered by the free Open-Meteo API.</p>
+          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">API</span><span class="chip">CSS</span></div><button class="how" tabindex="-1">How it works</button></div>
         </article>
 
-        <article class="card">
+        <article class="card w7" data-id="calc" tabindex="0" role="button" aria-label="Calculator: see how it works">
           <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calculator keypad">
             <rect x="85" y="12" width="130" height="146" rx="12"/><rect x="100" y="26" width="100" height="30" rx="5"/>
             <circle cx="112" cy="82" r="6"/><circle cx="150" cy="82" r="6"/><circle cx="188" cy="82" r="6"/>
-            <circle cx="112" cy="106" r="6"/><circle cx="150" cy="106" r="6"/><circle cx="188" cy="106" r="6" stroke="var(--accent)"/>
-            <circle cx="112" cy="130" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="188" cy="130" r="6" stroke="var(--accent)"/>
+            <circle cx="112" cy="106" r="6"/><circle cx="150" cy="106" r="6"/><circle cx="188" cy="106" r="6" stroke="var(--accent2)"/>
+            <circle cx="112" cy="130" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="188" cy="130" r="6" stroke="var(--accent2)"/>
           </svg>
           <span class="state">Completed</span>
           <h3>Calculator</h3>
-          <p>Responsive calculator with keyboard controls, decimal arithmetic and percentages.</p>
-          <ul><li>Works with mouse, touch and keyboard</li><li>Handles decimals and percentages</li></ul>
-          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS</span></div><a class="go" href="https://github.com/aung-myyoo/calculator">Source</a></div>
+          <p>A clean, responsive calculator with percentages, sign toggling, decimals and full keyboard input.</p>
+          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS Grid</span></div><button class="how" tabindex="-1">How it works</button></div>
         </article>
 
-        <article class="card">
+        <article class="card w5" data-id="site" tabindex="0" role="button" aria-label="Personal Portfolio: see how it works">
           <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Browser window with code brackets">
             <rect x="30" y="20" width="240" height="130" rx="10"/><path d="M30 48h240"/><circle cx="48" cy="34" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="76" cy="34" r="3"/>
-            <path d="M120 78l-26 22 26 22M180 78l26 22-26 22"/><path d="M164 72l-28 56" stroke="var(--accent)"/>
+            <path d="M120 78l-26 22 26 22M180 78l26 22-26 22"/><path d="M164 72l-28 56" stroke="var(--accent2)"/>
           </svg>
           <span class="state">Completed</span>
           <h3>Personal Portfolio</h3>
           <p>This site: responsive, accessible, light and dark themes, no frameworks.</p>
-          <ul><li>Scales from phones to large monitors</li><li>Respects reduced-motion settings</li></ul>
-          <div class="foot"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div><a class="go" href="https://github.com/aung-myyoo/aung-myyoo.github.io">Source</a></div>
+          <div class="foot"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div><button class="how" tabindex="-1">How it works</button></div>
         </article>
 
       </div>
@@ -316,9 +350,41 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Aung Myo Thet · London, UK</span>
-    <span><a href="#top">Back to top ↑</a></span>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="overlay" id="overlay">
+    <div class="sheet">
+      <div class="sheet-top">
+        <span class="pager" id="pager" aria-live="polite"></span>
+        <div class="sbtns">
+          <button id="dprev" aria-label="Previous project">←</button>
+          <button id="dnext" aria-label="Next project">→</button>
+          <button id="dclose" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="sbody">
+        <div class="side">
+          <div class="art" id="dart"></div>
+          <div><h4>Built with</h4><div class="chips" id="dstack"></div></div>
+          <div id="dnotewrap"><p class="note" id="dnote"></p></div>
+          <div class="row" id="dlinks"></div>
+        </div>
+        <div class="main">
+          <span class="state" id="dstate"></span>
+          <h2 id="dtitle"></h2>
+          <p class="summary" id="dsummary"></p>
+          <h4>How it works</h4>
+          <ol class="steps" id="dsteps"></ol>
+          <h4>Highlights</h4>
+          <ul class="feats" id="dfeats"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -327,6 +393,103 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .05 });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add('in'));
+
+  const G = 'https://github.com/aung-myyoo';
+  const P = {
+    luma: { state: 'Completed · used daily', title: 'Luma', stack: ['JavaScript', 'Python', 'SQL', 'CodeMirror', 'sql.js', 'Claude Code'],
+      summary: 'A private study app that runs on my Mac. It plans each day, teaches every module through lessons, code challenges and quizzes, keeps the lecture material beside each lesson, and has a built-in study assistant.',
+      steps: [
+        ['Plan the day', 'A timed plan in list, calendar or week view. Tasks can be dragged to move, resized from their edges, and zoomed with a pinch.'],
+        ['Learn', 'Every lesson has Learn, Lecture, Watch, Code and Quiz tabs, with the university slides and recordings kept next to it.'],
+        ['Practise in the browser', 'Code challenges run hidden tests in the browser. SQL runs locally with sql.js, and Python is loaded into the browser and cached.'],
+        ['Stay on track', 'A small background server rings an alarm when a session starts, even with the window closed. Progress is backed up to disk every day.'],
+        ['Ask the assistant', 'A chat built on Claude Code can plan my week, move tasks, find tutorials and explain topics. Every change it makes has an Undo.']
+      ],
+      feats: ['Covers my Year 2 modules, with Year 1 modules available for revision', 'Lecture recordings get a written digest so I can read instead of watching', 'Keyboard shortcuts for the assistant, code tests and the video player', 'Keeps AI out of lab sheets and exams: it gives original warm-ups instead of answers'],
+      note: 'Luma is private and runs only on my own computer. I\'m happy to demo it.', links: [] },
+    ops: { state: 'In development', dev: true, title: 'Operations Management System', stack: ['Java', 'SQL', 'OOP'],
+      summary: 'A software application to improve hospitality operations and staff coordination. It comes from two years of supervising restaurant teams, where scheduling and task hand-offs were constant pain points.',
+      steps: [
+        ['Model the operation', 'Object-oriented Java classes represent the moving parts of running a restaurant floor.'],
+        ['Store the data', 'A SQL database is integrated so schedules, tasks and records persist and stay consistent.'],
+        ['Schedule people', 'Scheduling features help coordinate staff across busy service periods. This is the part I\'m building now.'],
+        ['Manage and track tasks', 'Task management and operational tracking show what needs doing and what has been done.']
+      ],
+      feats: ['Designed around real hospitality workflows', 'Object-oriented design for maintainable code', 'Database integration to improve workflow efficiency', 'Actively in development: scheduling and workflow features are next'],
+      note: 'Work in progress, so this page will grow as features land.', links: [['GitHub profile', G]] },
+    student: { state: 'Completed', title: 'Student Management System', stack: ['Java', 'SQL', 'CRUD', 'OOP'],
+      summary: 'A console-based application for managing student records end to end, backed by a SQL database.',
+      steps: [
+        ['Choose an action', 'The user works from a console menu in the terminal.'],
+        ['Create and read', 'New student records are added to the SQL database and can be looked up and listed.'],
+        ['Update and delete', 'Existing records can be changed or removed, completing full CRUD.'],
+        ['Keep the code clean', 'Object-oriented principles separate responsibilities so the program stays easy to maintain.']
+      ],
+      feats: ['Full CRUD operations against a SQL database', 'Object-oriented structure for maintainability', 'My first project joining Java and a database'],
+      note: 'This project isn\'t published on GitHub yet.', links: [['GitHub profile', G]] },
+    weather: { state: 'Completed', title: 'Weather App', stack: ['HTML', 'CSS', 'JavaScript', 'fetch API', 'Open-Meteo'],
+      summary: 'A simple weather lookup app in vanilla HTML, CSS and JavaScript. Search any city to see current conditions and a four-day forecast, with no API key needed.',
+      steps: [
+        ['Search a city', 'Type a city name. Geocoding resolves it and handles ambiguous names by region and country.'],
+        ['Fetch the forecast', 'JavaScript uses fetch to call the Open-Meteo forecast API for that location.'],
+        ['Translate the codes', 'WMO weather codes are mapped to a readable description and an icon.'],
+        ['Show the result', 'The page shows temperature, feels-like, humidity and wind, plus daily highs and lows for four days.']
+      ],
+      feats: ['Handles cities that share a name across countries', 'Uses only free public APIs, no key required', 'No frameworks or build step: open index.html and it runs'],
+      links: [['Source code', G + '/weather-app']] },
+    calc: { state: 'Completed', title: 'Calculator', stack: ['HTML', 'CSS Grid', 'JavaScript'],
+      summary: 'A clean, responsive calculator in vanilla HTML, CSS and JavaScript with a dark-themed interface.',
+      steps: [
+        ['Take input', 'Press on-screen buttons, or type digits and + - * / on the keyboard. Enter calculates and Escape clears.'],
+        ['Calculate', 'Addition, subtraction, multiplication and division, with decimals handled correctly.'],
+        ['Adjust the value', 'Percentage and sign toggle (+/-) change the current number in place.'],
+        ['Display', 'The result updates live in a responsive display laid out with CSS Grid and custom properties.']
+      ],
+      feats: ['Full keyboard support', 'Percentages, sign toggling and decimals', 'No frameworks or dependencies'],
+      links: [['Source code', G + '/calculator']] },
+    site: { state: 'Completed', title: 'Personal Portfolio', stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      summary: 'The site you\'re on. It\'s a single hand-written page hosted free on GitHub Pages.',
+      steps: [
+        ['Structure', 'Semantic HTML with a skip link, landmarks and descriptive labels for screen readers.'],
+        ['Style', 'CSS custom properties drive the colours, with automatic light and dark themes. Type and spacing scale with the screen.'],
+        ['Interact', 'A little JavaScript handles scroll reveals and this project viewer, and respects reduced-motion settings.'],
+        ['Publish', 'Every change is a git commit pushed to GitHub, which rebuilds the live site.']
+      ],
+      feats: ['Works from phones to large monitors', 'Keyboard accessible, with visible focus', 'No frameworks, no build step'],
+      links: [['Source code', G + '/aung-myyoo.github.io']] }
+  };
+  const order = ['luma', 'ops', 'student', 'weather', 'calc', 'site'];
+  const dlg = document.getElementById('dlg'), $ = id => document.getElementById(id);
+  let cur = 0, opener = null;
+  const el = (t, txt, cls) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+
+  function render(i) {
+    cur = (i + order.length) % order.length;
+    const id = order[cur], p = P[id];
+    $('pager').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+    $('dtitle').textContent = p.title;
+    $('dsummary').textContent = p.summary;
+    const st = $('dstate'); st.textContent = p.state; st.className = 'state' + (p.dev ? ' dev' : '');
+    const art = $('dart'); art.replaceChildren(document.querySelector(`.card[data-id="${id}"] svg`).cloneNode(true));
+    $('dstack').replaceChildren(...p.stack.map(s => el('span', s, 'chip')));
+    $('dnotewrap').hidden = !p.note; $('dnote').textContent = p.note || '';
+    $('dlinks').replaceChildren(...p.links.map(([n, u]) => { const a = el('a', n, 'btn primary'); a.href = u; return a; }));
+    $('dsteps').replaceChildren(...p.steps.map(([h, t]) => { const li = el('li'); const d = el('div'); d.append(el('b', h), el('span', t)); li.append(d); return li; }));
+    $('dfeats').replaceChildren(...p.feats.map(f => el('li', f)));
+    dlg.querySelector('.sheet').scrollTop = 0;
+  }
+  function open(i, from) { opener = from; render(i); if (!dlg.open) dlg.showModal(); }
+  document.querySelectorAll('.card').forEach(c => {
+    const go = () => open(order.indexOf(c.dataset.id), c);
+    c.addEventListener('click', go);
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  $('dprev').onclick = () => render(cur - 1);
+  $('dnext').onclick = () => render(cur + 1);
+  $('dclose').onclick = () => dlg.close();
+  $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) dlg.close(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') render(cur + 1); if (e.key === 'ArrowLeft') render(cur - 1); });
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
 </script>
 </body>
 </html>
