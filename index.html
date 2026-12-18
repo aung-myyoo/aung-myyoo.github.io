@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aung Myo Thet | Portfolio</title>
@@ -11,12 +10,13 @@
   :root {
     --bg: #ffffff; --bg2: #f6f7f9; --text: #111827; --muted: #4b5563; --faint: #6b7280; --line: #e3e6eb;
     --accent: #1f3a5f; --accent-soft: #e8eef7; --on-accent: #ffffff; --amber: #92600a; --amber-soft: #fbf1dc;
+    --card-a: #1f3a5f; --card-b: #2f5489;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, "Helvetica Neue", Arial, system-ui, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0c1018; --bg2: #121823; --text: #e8ecf2; --muted: #a8b2c1; --faint: #8794a8; --line: #232c3b;
-      --accent: #8fb3e8; --accent-soft: #172236; --on-accent: #0c1018; --amber: #e3b25a; --amber-soft: #2a2110; }
+      --accent: #8fb3e8; --card-a: #16294a; --card-b: #24437a; --accent-soft: #172236; --on-accent: #0c1018; --amber: #e3b25a; --amber-soft: #2a2110; }
   }
   * { box-sizing: border-box; }
   html { font-size: clamp(16px, 0.5vw + 8.6px, 28px); scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -49,10 +49,13 @@
   .role { font-size: clamp(1.1rem, 1vw + .85rem, 1.5rem); color: var(--accent); font-weight: 550; margin: .6rem 0 0; }
   .summary { color: var(--muted); font-size: 1.1rem; max-width: 38em; margin: 1.25rem 0 1.75rem; }
   .row { display: flex; gap: .6rem; flex-wrap: wrap; }
-  .facts { margin: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--bg2); }
+  .profile { border: 1px solid var(--line); border-radius: .75rem; background: var(--bg2); overflow: hidden; }
+  .who { display: flex; justify-content: center; padding: 1.6rem 1.2rem 1.5rem; background: linear-gradient(135deg, var(--card-a), var(--card-b)); border-bottom: 3px solid var(--accent); }
+  .who img { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.28); background: #fff; flex: none; }
+  .facts { margin: 0; }
   .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .85rem 1.1rem; border-top: 1px solid var(--line); font-size: .92rem; }
   .facts div:first-child { border-top: 0; }
-  .facts dt { color: var(--faint); } .facts dd { margin: 0; font-weight: 500; }
+  .facts dt { color: var(--faint); } .facts div:last-child dd { color: var(--accent); font-weight: 600; } .facts dd { margin: 0; font-weight: 500; }
 
   /* sections */
   section { padding: clamp(2.5rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
@@ -157,159 +160,70 @@
     .overlay { padding: 0; } .sheet { border-radius: 0; min-height: 100%; border: 0; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sheet { animation: none; } * { transition: none !important; } }
+
+  /* ---- in-page editor (only active with ?edit) ---- */
+  .editing { padding-bottom: 6rem; }
+  .editable { outline: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 3px; border-radius: 3px; cursor: text; min-width: 2ch; }
+  .editable:hover { background: var(--accent-soft); }
+  .editable:focus { outline: 2px solid var(--accent); background: var(--accent-soft); }
+  .editable:empty::before { content: "(empty)"; color: var(--faint); }
+  .proj, .entry { position: relative; }
+  .ctrls { position: absolute; top: .35rem; right: .35rem; display: flex; gap: .25rem; z-index: 2; }
+  .ctrls button, .x { min-width: 1.9rem; height: 1.9rem; padding: 0 .45rem; border-radius: .4rem; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; font-size: .85rem; line-height: 1; }
+  .ctrls button:hover:not(:disabled), .x:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .ctrls button:disabled { opacity: .35; cursor: default; }
+  .x { color: var(--faint); }
+  .addrow { display: inline-flex; margin-top: 1rem; padding: .5rem 1rem; border: 1px dashed var(--accent); border-radius: .5rem; background: transparent; color: var(--accent); cursor: pointer; font-weight: 600; font-size: .9rem; }
+  .addrow:hover { background: var(--accent-soft); }
+  .editing .facts div { grid-template-columns: 7.5rem 1fr auto; align-items: center; }
+  .editing .skilltable div { grid-template-columns: 11rem 1fr auto; align-items: start; }
+  .editing .proj { padding-right: 9rem; }
+  .who { position: relative; }
+  img.swap { cursor: pointer; }
+  .swaphint { position: absolute; bottom: .45rem; left: 50%; transform: translateX(-50%); font-size: .72rem; color: #fff; background: rgba(0,0,0,.55); padding: .15rem .6rem; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+  #bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 1.5rem); padding: .6rem .8rem; background: var(--text); color: var(--bg); border-radius: .9rem; box-shadow: 0 .75rem 2.5rem rgba(0,0,0,.35); font-size: .88rem; }
+  #bar .msg { padding: 0 .4rem; max-width: 22rem; }
+  #bar .msg.ok { color: #7be0a0; } #bar .msg.err { color: #ff9b9b; }
+  #bar button { font: inherit; font-size: .85rem; font-weight: 600; padding: .4rem .85rem; border-radius: .5rem; border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); background: transparent; color: var(--bg); cursor: pointer; }
+  #bar button:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); }
+  #bar button.save { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  #bar button:disabled { opacity: .5; cursor: default; }
+  #fform .sheet { width: min(40rem, 100%); }
+  #fform .sbody { display: block; }
+  #fform h2 { font-size: 1.4rem; margin: 0 0 1rem; }
+  .fld { display: grid; gap: .3rem; margin: 0 0 1rem; }
+  .fld > span { font-weight: 600; font-size: .9rem; }
+  .fld small { color: var(--faint); font-size: .8rem; }
+  .fld input, .fld textarea, .fld select { font: inherit; width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: var(--text); }
+  .fld input:focus, .fld textarea:focus, .fld select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fnote { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; padding: .7rem .9rem; background: var(--bg2); border-radius: .5rem; line-height: 1.5; }
+  .fnote a { color: var(--accent); }
+  .frow { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+  .frow .spacer { flex: 1; }
+  .frow .btn.danger { color: #c0392b; border-color: #c0392b; }
+  @media (max-width: 640px) { .editing .proj { padding-right: 0; padding-top: 2.6rem; } #fform .sheet { min-height: 0; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">Aung Myo Thet</a>
+    <a class="logo" href="#top" id="navname">Aung Myo Thet</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn primary" href="mailto:aungmyothet672@gmail.com">Email me</a>
+    <a class="btn primary" id="navmail" href="#contact">Email me</a>
   </div>
 </header>
 
-<main id="main">
-  <div class="wrap intro" id="top">
-    <div>
-      <p class="eyebrow">Portfolio</p>
-      <h1>Aung Myo Thet</h1>
-      <p class="role">Computer Science student &amp; software developer</p>
-      <p class="summary">I'm a second-year BSc Computer Science student at Queen Mary, University of London. I build Java, SQL and web applications, and I'm particularly interested in turning real operational workflows into reliable software. Before and alongside my degree, I spent two years supervising and serving in London restaurants.</p>
-      <div class="row">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
-      </div>
-    </div>
-    <dl class="facts">
-      <div><dt>Based in</dt><dd>London, UK</dd></div>
-      <div><dt>Studying</dt><dd>BSc Computer Science, Queen Mary</dd></div>
-      <div><dt>Graduating</dt><dd>June 2028</dd></div>
-      <div><dt>Main stack</dt><dd>Java, SQL, Python, JavaScript</dd></div>
-      <div><dt>Foundation GPA</dt><dd>4.15 / 5.0</dd></div>
-      <div><dt>Now building</dt><dd>Restaurant Operations Manager</dd></div>
-    </dl>
-  </div>
-
-  <section id="projects">
-    <div class="wrap sec">
-      <h2>Projects<small>Select a project for a walkthrough of how it works.</small></h2>
-      <ul class="projects">
-        <li class="proj" data-id="luma" tabindex="0" role="button" aria-label="Luma: open walkthrough">
-          <span class="n">01</span>
-          <div><h3>Luma <span class="status">Completed</span></h3>
-            <p>A private daily-learning platform for my university modules. It plans each day, teaches through lessons, code challenges and quizzes, and includes a built-in study assistant.</p>
-            <div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-        <li class="proj" data-id="ops" tabindex="0" role="button" aria-label="Restaurant Operations Manager: open walkthrough">
-          <span class="n">02</span>
-          <div><h3>Restaurant Operations Manager <span class="status dev">In progress</span></h3>
-            <p>A staff scheduling and task-tracking application, built to solve coordination problems I faced as a hospitality supervisor, with a relational database and a Java service layer.</p>
-            <div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">JDBC</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-        <li class="proj" data-id="student" tabindex="0" role="button" aria-label="Student Records Manager: open walkthrough">
-          <span class="n">03</span>
-          <div><h3>Student Records Manager <span class="status">Completed</span></h3>
-            <p>A console application to create, read, update and delete student records stored in a SQL database, structured into model, data-access and interface classes.</p>
-            <div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">CRUD</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-        <li class="proj" data-id="weather" tabindex="0" role="button" aria-label="Weather App: open walkthrough">
-          <span class="n">04</span>
-          <div><h3>Weather App <span class="status">Completed</span></h3>
-            <p>Search any city for current conditions and a four-day forecast, using the Open-Meteo geocoding and forecast APIs.</p>
-            <div class="chips"><span class="chip">JavaScript</span><span class="chip">REST API</span><span class="chip">CSS</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-        <li class="proj" data-id="calc" tabindex="0" role="button" aria-label="Calculator: open walkthrough">
-          <span class="n">05</span>
-          <div><h3>Calculator <span class="status">Completed</span></h3>
-            <p>A responsive calculator with percentages, sign toggling, decimals and full keyboard input.</p>
-            <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS Grid</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-        <li class="proj" data-id="site" tabindex="0" role="button" aria-label="Personal Portfolio: open walkthrough">
-          <span class="n">06</span>
-          <div><h3>Personal Portfolio <span class="status">Completed</span></h3>
-            <p>This site: a hand-written, responsive, accessible page with light and dark themes, hosted on GitHub Pages.</p>
-            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
-          <span class="go">Walkthrough</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap sec">
-      <h2>Experience<small>Work and education.</small></h2>
-      <div class="exp-cols">
-        <div class="grp">
-        <p class="sub-title">Work</p>
-        <div class="entries">
-          <div class="entry"><div class="when">2026 – Present</div><div>
-            <h3>Server</h3><div class="where">Som Saa, London</div>
-            <ul><li>Serve guests in a high-volume Thai restaurant, keeping orders accurate and timely across multiple tables per shift.</li><li>Advise guests on dishes, spice levels and allergens, communicating clearly with the kitchen under time pressure.</li><li>Balance part-time work alongside a full-time Computer Science degree.</li></ul></div></div>
-          <div class="entry"><div class="when">Jan 2024 – Feb 2026</div><div>
-            <h3>Supervisor</h3><div class="where">Supawan Thai Food Limited, London</div>
-            <ul><li>Supervised the floor team during peak service, allocating tasks and resolving issues in real time.</li><li>Trained new starters on service standards, payment systems and closing procedures.</li><li>Handled cash reconciliation and end-of-shift reporting accurately.</li></ul></div></div>
-          <div class="entry"><div class="when">Aug 2024 – Aug 2025</div><div>
-            <h3>Senior Bartender</h3><div class="where">Lahpet Burmese Food Limited, London</div>
-            <ul><li>Processed high volumes of orders and payments accurately during busy services.</li><li>Worked closely with kitchen and floor teams to keep service efficient under pressure.</li></ul></div></div>
-        </div>
-        </div>
-        <div class="grp">
-        <p class="sub-title">Education</p>
-        <div class="entries">
-          <div class="entry"><div class="when">Sep 2025 – Jun 2028</div><div>
-            <h3>BSc Computer Science</h3><div class="where">Queen Mary, University of London</div>
-            <ul><li><b>Year 2:</b> Algorithms &amp; Data Structures, Software Engineering, Software Engineering Project (team), Database Systems, Operating Systems, Internet Protocols &amp; Applications, Graphical User Interfaces, Probability &amp; Matrices.</li><li><b>Year 1:</b> Object-Oriented Programming, Procedural Programming, Computer Systems &amp; Networks, Logic &amp; Discrete Structures, Web Development, Information Systems Analysis.</li></ul></div></div>
-          <div class="entry"><div class="when">Jan 2024 – Sep 2024</div><div>
-            <h3>International Foundation Programme</h3><div class="where">ONCAMPUS London South Bank University</div>
-            <ul><li>Physics, Mathematics, Further Mathematics (minor).</li><li>GPA 4.15/5.0.</li></ul></div></div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap sec">
-      <h2>Skills<small>Technical and professional.</small></h2>
-      <dl class="skilltable">
-        <div><dt>Languages</dt><dd>Java, Python, SQL, JavaScript, PHP, HTML/CSS</dd></div>
-        <div><dt>Concepts</dt><dd>Object-Oriented Design, Algorithms &amp; Data Structures, Relational Databases, Software Engineering &amp; UML Modelling (class, use-case, sequence diagrams), Operating Systems, Networking (TCP/IP)</dd></div>
-        <div><dt>Tools</dt><dd>IntelliJ IDEA, Git, GitHub, GitHub Pages, VS Code, Jupyter Notebook, Wireshark</dd></div>
-        <div><dt>Professional</dt><dd>Leadership, Team Management, Communication, Problem Solving, Customer Service</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap sec">
-      <h2>Contact<small>Open to opportunities and collaboration.</small></h2>
-      <div class="contact-grid">
-        <p>The best way to reach me is by email. I'm happy to talk about roles, projects or a demo of anything above.</p>
-        <div class="row">
-          <a class="btn primary" href="mailto:aungmyothet672@gmail.com?subject=Hello%20Aung">Send me an email</a>
-          <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
-          <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+<main id="main"><div id="app"><noscript><div class="wrap" style="padding-top:3rem"><h1>Aung Myo Thet</h1><p>Please enable JavaScript to view this portfolio.</p><p><a href="https://github.com/aung-myyoo">GitHub</a> · <a href="https://linkedin.com/in/aungmyyothet">LinkedIn</a></p></div></noscript></div></main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> Aung Myo Thet · London, UK</span>
+    <span>© <span id="year"></span> <span id="fname"></span> · <span id="floc"></span></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -331,7 +245,7 @@
           <h2 id="dtitle"></h2>
           <p class="lede" id="dsummary"></p>
           <div class="chips" id="dstack"></div>
-          <p class="label">Highlights</p>
+          <p class="label" id="dfeatlabel">Highlights</p>
           <ul class="feats" id="dfeats"></ul>
           <p class="note" id="dnote"></p>
           <div class="sfoot" id="dlinks"></div>
@@ -345,105 +259,764 @@
   </div>
 </dialog>
 
-<script>
-  document.getElementById('y').textContent = new Date().getFullYear();
+<dialog id="fform" aria-labelledby="ftitle">
+  <div class="overlay" id="foverlay">
+    <div class="sheet">
+      <div class="sbody">
+        <div>
+          <h2 id="ftitle"></h2>
+          <div id="fbody"></div>
+          <div class="frow" id="fbtns"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 
-  const G = 'https://github.com/aung-myyoo';
-  const P = {
-    luma: { state: 'Completed', title: 'Luma', stack: ['JavaScript', 'Python', 'SQL', 'CodeMirror', 'sql.js', 'Claude Code'],
-      summary: 'A private study app that runs on my Mac. It plans each day, teaches every module through lessons, code challenges and quizzes, keeps the lecture material beside each lesson, and has a built-in study assistant.',
-      steps: [
-        ['Plan the day', 'A timed plan in list, calendar or week view. Tasks can be dragged to move, resized from their edges, and zoomed with a pinch.'],
-        ['Learn', 'Every lesson has Learn, Lecture, Watch, Code and Quiz tabs, with the university slides and recordings kept next to it.'],
-        ['Practise in the browser', 'Code challenges run hidden tests in the browser. SQL runs locally with sql.js, and Python is loaded into the browser and cached.'],
-        ['Stay on track', 'A small background server rings an alarm when a session starts, even with the window closed. Progress is backed up to disk every day.'],
-        ['Ask the assistant', 'A chat built on Claude Code can plan my week, move tasks, find tutorials and explain topics. Every change it makes has an Undo.']
-      ],
-      feats: ['Covers my Year 2 modules, with Year 1 modules available for revision', 'Lecture recordings get a written digest so I can read instead of watching', 'Keyboard shortcuts for the assistant, code tests and the video player', 'Keeps AI out of lab sheets and exams: it gives original warm-ups instead of answers'],
-      note: 'Luma is private and runs only on my own computer. I\'m happy to demo it.', links: [] },
-    ops: { state: 'In progress', dev: true, title: 'Restaurant Operations Manager', stack: ['Java', 'SQL', 'JDBC', 'OOP'],
-      summary: 'A staff scheduling and task-tracking application, built to solve the coordination problems I faced as a hospitality supervisor.',
-      steps: [
-        ['Design the database', 'A relational schema models staff, shifts and tasks so schedules and records stay consistent.'],
-        ['Isolate data access', 'A Java service layer handles all access to the database through JDBC, keeping SQL out of the rest of the code.'],
-        ['Keep features modular', 'Object-oriented design (encapsulation, interfaces, separation of concerns) keeps each feature modular and testable.'],
-        ['Schedule and track', 'Staff scheduling and task tracking help coordinate a restaurant floor during busy service.'],
-        ['What\'s next', 'Automatic detection of overlapping shifts and a weekly rota view.']
-      ],
-      feats: ['Designed around real hospitality workflows', 'Relational schema for staff, shifts and tasks', 'Java service layer for all data access', 'Object-oriented design with interfaces and separation of concerns'],
-      note: 'Work in progress, so this page will grow as features land.', links: [['GitHub profile', G]] },
-    student: { state: 'Completed', title: 'Student Records Manager', stack: ['Java', 'SQL', 'CRUD', 'OOP'],
-      summary: 'A console application to create, read, update and delete student records stored in a SQL database.',
-      steps: [
-        ['Choose an action', 'The user works from a console menu in the terminal.'],
-        ['Create and read', 'New student records are added to the SQL database and can be looked up and listed.'],
-        ['Update and delete', 'Existing records can be changed or removed, completing full CRUD.'],
-        ['Keep the code clean', 'The code is split into model, data-access and interface classes to improve maintainability.']
-      ],
-      feats: ['Full CRUD operations against a SQL database', 'Model, data-access and interface classes for maintainability'],
-      note: 'This project isn\'t published on GitHub yet.', links: [['GitHub profile', G]] },
-    weather: { state: 'Completed', title: 'Weather App', stack: ['HTML', 'CSS', 'JavaScript', 'fetch API', 'Open-Meteo'],
-      summary: 'A simple weather lookup app in vanilla HTML, CSS and JavaScript. Search any city to see current conditions and a four-day forecast, with no API key needed.',
-      steps: [
-        ['Search a city', 'Type a city name. Geocoding resolves it and handles ambiguous names by region and country.'],
-        ['Fetch the forecast', 'JavaScript uses fetch to call the Open-Meteo forecast API for that location.'],
-        ['Translate the codes', 'WMO weather codes are mapped to a readable description and an icon.'],
-        ['Show the result', 'The page shows temperature, feels-like, humidity and wind, plus daily highs and lows for four days.']
-      ],
-      feats: ['Handles cities that share a name across countries', 'Uses only free public APIs, no key required', 'No frameworks or build step: open index.html and it runs'],
-      links: [['Source code', G + '/weather-app']] },
-    calc: { state: 'Completed', title: 'Calculator', stack: ['HTML', 'CSS Grid', 'JavaScript'],
-      summary: 'A clean, responsive calculator in vanilla HTML, CSS and JavaScript with a dark-themed interface.',
-      steps: [
-        ['Take input', 'Press on-screen buttons, or type digits and + - * / on the keyboard. Enter calculates and Escape clears.'],
-        ['Calculate', 'Addition, subtraction, multiplication and division, with decimals handled correctly.'],
-        ['Adjust the value', 'Percentage and sign toggle (+/-) change the current number in place.'],
-        ['Display', 'The result updates live in a responsive display laid out with CSS Grid and custom properties.']
-      ],
-      feats: ['Full keyboard support', 'Percentages, sign toggling and decimals', 'No frameworks or dependencies'],
-      links: [['Source code', G + '/calculator']] },
-    site: { state: 'Completed', title: 'Personal Portfolio', stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
-      summary: 'The site you\'re on. It\'s a single hand-written page hosted free on GitHub Pages.',
-      steps: [
-        ['Structure', 'Semantic HTML with a skip link, landmarks and descriptive labels for screen readers.'],
-        ['Style', 'CSS custom properties drive the colours, with automatic light and dark themes. Type and spacing scale with the screen.'],
-        ['Interact', 'A little JavaScript powers this project viewer, and animation respects reduced-motion settings.'],
-        ['Publish', 'Every change is a git commit pushed to GitHub, which rebuilds the live site.']
-      ],
-      feats: ['Works from phones to large monitors', 'Keyboard accessible, with visible focus', 'No frameworks, no build step'],
-      links: [['Source code', G + '/aung-myyoo.github.io']] }
-  };
-  const order = ['luma', 'ops', 'student', 'weather', 'calc', 'site'];
-  const dlg = document.getElementById('dlg'), $ = id => document.getElementById(id);
-  let cur = 0, opener = null;
-  const el = (t, txt, cls) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
-
-  function render(i) {
-    cur = (i + order.length) % order.length;
-    const p = P[order[cur]];
-    $('pager').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
-    $('dtitle').textContent = p.title;
-    $('dsummary').textContent = p.summary;
-    const st = $('dstate'); st.textContent = p.state; st.className = 'status' + (p.dev ? ' dev' : '');
-    $('dstack').replaceChildren(...p.stack.map(s => el('span', s, 'chip')));
-    $('dnote').hidden = !p.note; $('dnote').textContent = p.note || '';
-    $('dlinks').replaceChildren(...p.links.map(([n, u]) => { const a = el('a', n, 'btn primary'); a.href = u; return a; }));
-    $('dsteps').replaceChildren(...p.steps.map(([h, t]) => { const li = el('li'); li.append(el('b', h), el('span', t)); return li; }));
-    $('dfeats').replaceChildren(...p.feats.map(f => el('li', f)));
-    dlg.querySelector('.sheet').scrollTop = 0;
+<input type="file" id="photofile" accept="image/*" hidden>
+<script type="application/json" id="site-data">
+{
+ "meta": {
+  "name": "Aung Myo Thet",
+  "eyebrow": "Portfolio",
+  "role": "Software developer & Computer Science student",
+  "summary": "I turn real operational workflows into reliable software, working mainly in Java, SQL and JavaScript. Before and alongside my degree I spent two years supervising and serving in London restaurants, which is where my current project began.",
+  "email": "aungmyothet672@gmail.com",
+  "github": "https://github.com/aung-myyoo",
+  "linkedin": "https://linkedin.com/in/aungmyyothet",
+  "location": "London, UK"
+ },
+ "facts": [
+  {
+   "k": "Studying",
+   "v": "BSc Computer Science, Year 2"
+  },
+  {
+   "k": "University",
+   "v": "Queen Mary, University of London"
+  },
+  {
+   "k": "Graduating",
+   "v": "June 2028"
+  },
+  {
+   "k": "Based in",
+   "v": "London, UK"
+  },
+  {
+   "k": "Foundation GPA",
+   "v": "4.15 / 5.0"
+  },
+  {
+   "k": "Now building",
+   "v": "Restaurant Operations Manager"
   }
-  function open(i, from) { opener = from; render(i); if (!dlg.open) dlg.showModal(); }
-  document.querySelectorAll('.proj').forEach(c => {
-    const go = () => open(order.indexOf(c.dataset.id), c);
-    c.addEventListener('click', go);
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+ ],
+ "sections": {
+  "projects": "Select a project for a walkthrough of how it works.",
+  "experience": "Work and education.",
+  "skills": "Technical and professional.",
+  "contact": "Open to opportunities and collaboration.",
+  "contactText": "The best way to reach me is by email. I'm happy to talk about roles, projects or a demo of anything above."
+ },
+ "projects": [
+  {
+   "id": "luma",
+   "title": "Luma",
+   "status": "Completed",
+   "blurb": "A private daily-learning platform for my university modules. It plans each day, teaches through lessons, code challenges and quizzes, and includes a built-in study assistant.",
+   "chips": [
+    "JavaScript",
+    "Python",
+    "SQL"
+   ],
+   "stack": [
+    "JavaScript",
+    "Python",
+    "SQL",
+    "CodeMirror",
+    "sql.js",
+    "Claude Code"
+   ],
+   "summary": "A private study app that runs on my Mac. It plans each day, teaches every module through lessons, code challenges and quizzes, keeps the lecture material beside each lesson, and has a built-in study assistant.",
+   "steps": [
+    [
+     "Plan the day",
+     "A timed plan in list, calendar or week view. Tasks can be dragged to move, resized from their edges, and zoomed with a pinch."
+    ],
+    [
+     "Learn",
+     "Every lesson has Learn, Lecture, Watch, Code and Quiz tabs, with the university slides and recordings kept next to it."
+    ],
+    [
+     "Practise in the browser",
+     "Code challenges run hidden tests in the browser. SQL runs locally with sql.js, and Python is loaded into the browser and cached."
+    ],
+    [
+     "Stay on track",
+     "A small background server rings an alarm when a session starts, even with the window closed. Progress is backed up to disk every day."
+    ],
+    [
+     "Ask the assistant",
+     "A chat built on Claude Code can plan my week, move tasks, find tutorials and explain topics. Every change it makes has an Undo."
+    ]
+   ],
+   "feats": [
+    "Covers my Year 2 modules, with Year 1 modules available for revision",
+    "Lecture recordings get a written digest so I can read instead of watching",
+    "Keyboard shortcuts for the assistant, code tests and the video player",
+    "Keeps AI out of lab sheets and exams: it gives original warm-ups instead of answers"
+   ],
+   "note": "Luma is private and runs only on my own computer. I'm happy to demo it.",
+   "links": []
+  },
+  {
+   "id": "ops",
+   "title": "Restaurant Operations Manager",
+   "status": "In progress",
+   "blurb": "A staff scheduling and task-tracking application, built to solve coordination problems I faced as a hospitality supervisor, with a relational database and a Java service layer.",
+   "chips": [
+    "Java",
+    "SQL",
+    "JDBC"
+   ],
+   "stack": [
+    "Java",
+    "SQL",
+    "JDBC",
+    "OOP"
+   ],
+   "summary": "A staff scheduling and task-tracking application, built to solve the coordination problems I faced as a hospitality supervisor.",
+   "steps": [
+    [
+     "Design the database",
+     "A relational schema models staff, shifts and tasks so schedules and records stay consistent."
+    ],
+    [
+     "Isolate data access",
+     "A Java service layer handles all access to the database through JDBC, keeping SQL out of the rest of the code."
+    ],
+    [
+     "Keep features modular",
+     "Object-oriented design (encapsulation, interfaces, separation of concerns) keeps each feature modular and testable."
+    ],
+    [
+     "Schedule and track",
+     "Staff scheduling and task tracking help coordinate a restaurant floor during busy service."
+    ],
+    [
+     "What's next",
+     "Automatic detection of overlapping shifts and a weekly rota view."
+    ]
+   ],
+   "feats": [
+    "Designed around real hospitality workflows",
+    "Relational schema for staff, shifts and tasks",
+    "Java service layer for all data access",
+    "Object-oriented design with interfaces and separation of concerns"
+   ],
+   "note": "Work in progress, so this page will grow as features land.",
+   "links": [
+    [
+     "GitHub profile",
+     "https://github.com/aung-myyoo"
+    ]
+   ]
+  },
+  {
+   "id": "student",
+   "title": "Student Records Manager",
+   "status": "Completed",
+   "blurb": "A console application to create, read, update and delete student records stored in a SQL database, structured into model, data-access and interface classes.",
+   "chips": [
+    "Java",
+    "SQL",
+    "CRUD"
+   ],
+   "stack": [
+    "Java",
+    "SQL",
+    "CRUD",
+    "OOP"
+   ],
+   "summary": "A console application to create, read, update and delete student records stored in a SQL database.",
+   "steps": [
+    [
+     "Choose an action",
+     "The user works from a console menu in the terminal."
+    ],
+    [
+     "Create and read",
+     "New student records are added to the SQL database and can be looked up and listed."
+    ],
+    [
+     "Update and delete",
+     "Existing records can be changed or removed, completing full CRUD."
+    ],
+    [
+     "Keep the code clean",
+     "The code is split into model, data-access and interface classes to improve maintainability."
+    ]
+   ],
+   "feats": [
+    "Full CRUD operations against a SQL database",
+    "Model, data-access and interface classes for maintainability"
+   ],
+   "note": "This project isn't published on GitHub yet.",
+   "links": [
+    [
+     "GitHub profile",
+     "https://github.com/aung-myyoo"
+    ]
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Weather App",
+   "status": "Completed",
+   "blurb": "Search any city for current conditions and a four-day forecast, using the Open-Meteo geocoding and forecast APIs.",
+   "chips": [
+    "JavaScript",
+    "REST API",
+    "CSS"
+   ],
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "fetch API",
+    "Open-Meteo"
+   ],
+   "summary": "A simple weather lookup app in vanilla HTML, CSS and JavaScript. Search any city to see current conditions and a four-day forecast, with no API key needed.",
+   "steps": [
+    [
+     "Search a city",
+     "Type a city name. Geocoding resolves it and handles ambiguous names by region and country."
+    ],
+    [
+     "Fetch the forecast",
+     "JavaScript uses fetch to call the Open-Meteo forecast API for that location."
+    ],
+    [
+     "Translate the codes",
+     "WMO weather codes are mapped to a readable description and an icon."
+    ],
+    [
+     "Show the result",
+     "The page shows temperature, feels-like, humidity and wind, plus daily highs and lows for four days."
+    ]
+   ],
+   "feats": [
+    "Handles cities that share a name across countries",
+    "Uses only free public APIs, no key required",
+    "No frameworks or build step: open index.html and it runs"
+   ],
+   "note": "",
+   "links": [
+    [
+     "Source code",
+     "https://github.com/aung-myyoo/weather-app"
+    ]
+   ]
+  },
+  {
+   "id": "calc",
+   "title": "Calculator",
+   "status": "Completed",
+   "blurb": "A responsive calculator with percentages, sign toggling, decimals and full keyboard input.",
+   "chips": [
+    "JavaScript",
+    "CSS Grid"
+   ],
+   "stack": [
+    "HTML",
+    "CSS Grid",
+    "JavaScript"
+   ],
+   "summary": "A clean, responsive calculator in vanilla HTML, CSS and JavaScript with a dark-themed interface.",
+   "steps": [
+    [
+     "Take input",
+     "Press on-screen buttons, or type digits and + - * / on the keyboard. Enter calculates and Escape clears."
+    ],
+    [
+     "Calculate",
+     "Addition, subtraction, multiplication and division, with decimals handled correctly."
+    ],
+    [
+     "Adjust the value",
+     "Percentage and sign toggle (+/-) change the current number in place."
+    ],
+    [
+     "Display",
+     "The result updates live in a responsive display laid out with CSS Grid and custom properties."
+    ]
+   ],
+   "feats": [
+    "Full keyboard support",
+    "Percentages, sign toggling and decimals",
+    "No frameworks or dependencies"
+   ],
+   "note": "",
+   "links": [
+    [
+     "Source code",
+     "https://github.com/aung-myyoo/calculator"
+    ]
+   ]
+  },
+  {
+   "id": "site",
+   "title": "Personal Portfolio",
+   "status": "Completed",
+   "blurb": "This site: a hand-written, responsive, accessible page with light and dark themes, hosted on GitHub Pages.",
+   "chips": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "GitHub Pages"
+   ],
+   "summary": "The site you're on. It's a single hand-written page hosted free on GitHub Pages.",
+   "steps": [
+    [
+     "Structure",
+     "Semantic HTML with a skip link, landmarks and descriptive labels for screen readers."
+    ],
+    [
+     "Style",
+     "CSS custom properties drive the colours, with automatic light and dark themes. Type and spacing scale with the screen."
+    ],
+    [
+     "Interact",
+     "A little JavaScript powers this project viewer, and animation respects reduced-motion settings."
+    ],
+    [
+     "Publish",
+     "Every change is a git commit pushed to GitHub, which rebuilds the live site."
+    ]
+   ],
+   "feats": [
+    "Works from phones to large monitors",
+    "Keyboard accessible, with visible focus",
+    "No frameworks, no build step"
+   ],
+   "note": "",
+   "links": [
+    [
+     "Source code",
+     "https://github.com/aung-myyoo/aung-myyoo.github.io"
+    ]
+   ]
+  }
+ ],
+ "work": [
+  {
+   "when": "2026 – Present",
+   "title": "Server",
+   "where": "Som Saa, London",
+   "bullets": [
+    "Serve guests in a high-volume Thai restaurant, keeping orders accurate and timely across multiple tables per shift.",
+    "Advise guests on dishes, spice levels and allergens, communicating clearly with the kitchen under time pressure.",
+    "Balance part-time work alongside a full-time Computer Science degree."
+   ]
+  },
+  {
+   "when": "Jan 2024 – Feb 2026",
+   "title": "Supervisor",
+   "where": "Supawan Thai Food Limited, London",
+   "bullets": [
+    "Supervised the floor team during peak service, allocating tasks and resolving issues in real time.",
+    "Trained new starters on service standards, payment systems and closing procedures.",
+    "Handled cash reconciliation and end-of-shift reporting accurately."
+   ]
+  },
+  {
+   "when": "Aug 2024 – Aug 2025",
+   "title": "Senior Bartender",
+   "where": "Lahpet Burmese Food Limited, London",
+   "bullets": [
+    "Processed high volumes of orders and payments accurately during busy services.",
+    "Worked closely with kitchen and floor teams to keep service efficient under pressure."
+   ]
+  }
+ ],
+ "education": [
+  {
+   "when": "Sep 2025 – Jun 2028",
+   "title": "BSc Computer Science",
+   "where": "Queen Mary, University of London",
+   "bullets": [
+    "Year 2: Algorithms & Data Structures, Software Engineering, Software Engineering Project (team), Database Systems, Operating Systems, Internet Protocols & Applications, Graphical User Interfaces, Probability & Matrices.",
+    "Year 1: Object-Oriented Programming, Procedural Programming, Computer Systems & Networks, Logic & Discrete Structures, Web Development, Information Systems Analysis."
+   ]
+  },
+  {
+   "when": "Jan 2024 – Sep 2024",
+   "title": "International Foundation Programme",
+   "where": "ONCAMPUS London South Bank University",
+   "bullets": [
+    "Physics, Mathematics, Further Mathematics (minor).",
+    "GPA 4.15/5.0."
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "k": "Languages",
+   "v": "Java, Python, SQL, JavaScript, PHP, HTML/CSS"
+  },
+  {
+   "k": "Concepts",
+   "v": "Object-Oriented Design, Algorithms & Data Structures, Relational Databases, Software Engineering & UML Modelling (class, use-case, sequence diagrams), Operating Systems, Networking (TCP/IP)"
+  },
+  {
+   "k": "Tools",
+   "v": "IntelliJ IDEA, Git, GitHub, GitHub Pages, VS Code, Jupyter Notebook, Wireshark"
+  },
+  {
+   "k": "Professional",
+   "v": "Leadership, Team Management, Communication, Problem Solving, Customer Service"
+  }
+ ]
+}
+</script>
+
+<script>
+/* ---------- data ---------- */
+const dataEl = document.getElementById('site-data');
+const clone = o => JSON.parse(JSON.stringify(o));
+let D = JSON.parse(dataEl.textContent), base = clone(D);
+const EDIT = /[?&]edit(=|&|$)/.test(location.search);
+let dirty = false, pendingPhoto = null, draftTimer = null, photoStamp = '';
+const LS = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+if (EDIT) { const d = LS.get('pf-draft'); if (d && d.data) { D = d.data; pendingPhoto = d.photo || null; dirty = true; } }
+const editing = EDIT;
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+}
+const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+const set = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
+const safeUrl = u => (/^(https?:\/\/|mailto:)/i.test(u || '') ? u : '#');
+const pad = n => String(n).padStart(2, '0');
+const probe = document.createElement('div'); probe.contentEditable = 'plaintext-only';
+const PLAIN = probe.contentEditable === 'plaintext-only' ? 'plaintext-only' : 'true';
+const isDev = p => (p.status || '').trim().toLowerCase() !== 'completed';
+const photoSrc = () => pendingPhoto || ('photo.jpg' + photoStamp);
+
+function ed(tag, cls, path, single = true) {
+  const e = h(tag, { class: cls });
+  e.textContent = get(D, path) ?? '';
+  if (editing) {
+    e.dataset.path = path; e.classList.add('editable');
+    if (single) e.dataset.single = '1';
+    e.contentEditable = PLAIN; e.spellcheck = true;
+  }
+  return e;
+}
+function changed() {
+  dirty = true; updateBar();
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => LS.set('pf-draft', { data: D, photo: pendingPhoto }), 300);
+}
+function swap(list, i, j) { if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; changed(); render(); }
+function ctrls(list, i, onEdit, onView, name) {
+  return h('div', { class: 'ctrls' },
+    onView && h('button', { title: 'Preview', 'aria-label': 'Preview', onclick: e => { e.stopPropagation(); onView(); } }, '👁'),
+    h('button', { title: 'Edit', 'aria-label': 'Edit', onclick: e => { e.stopPropagation(); onEdit(); } }, '✎ Edit'),
+    h('button', { title: 'Move up', 'aria-label': 'Move up', disabled: i === 0, onclick: e => { e.stopPropagation(); swap(list, i, i - 1); } }, '↑'),
+    h('button', { title: 'Move down', 'aria-label': 'Move down', disabled: i === list.length - 1, onclick: e => { e.stopPropagation(); swap(list, i, i + 1); } }, '↓'),
+    h('button', { title: 'Delete', 'aria-label': 'Delete', onclick: e => { e.stopPropagation(); if (confirm('Delete "' + name + '"?')) { list.splice(i, 1); changed(); render(); } } }, '✕'));
+}
+const addBtn = (label, fn) => editing ? h('button', { class: 'addrow', onclick: fn }, '+ ' + label) : null;
+function boldLead(text) {
+  const m = /^([A-Z][\w ]{1,12}):\s(.*)$/s.exec(text);
+  return m ? [h('b', {}, m[1] + ':'), ' ' + m[2]] : text;
+}
+
+/* ---------- page sections ---------- */
+function heroSec() {
+  const photo = h('img', { src: photoSrc(), width: 480, height: 480, alt: 'Portrait of ' + D.meta.name });
+  if (editing) { photo.classList.add('swap'); photo.title = 'Click to change photo'; photo.addEventListener('click', () => $('#photofile').click()); }
+  const facts = h('dl', { class: 'facts' }, D.facts.map((f, i) => h('div', {},
+    ed('dt', '', 'facts.' + i + '.k'), ed('dd', '', 'facts.' + i + '.v'),
+    editing && h('button', { class: 'x', title: 'Remove row', 'aria-label': 'Remove row', onclick: () => { D.facts.splice(i, 1); changed(); render(); } }, '✕'))));
+  return h('div', { class: 'wrap intro', id: 'top' },
+    h('div', {},
+      ed('p', 'eyebrow', 'meta.eyebrow'), ed('h1', '', 'meta.name'), ed('p', 'role', 'meta.role'), ed('p', 'summary', 'meta.summary', false),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn primary', href: '#projects' }, 'View projects'),
+        h('a', { class: 'btn', href: safeUrl(D.meta.github) }, 'GitHub'),
+        h('a', { class: 'btn', href: safeUrl(D.meta.linkedin) }, 'LinkedIn'))),
+    h('div', { class: 'profile' },
+      h('div', { class: 'who' }, photo, editing && h('span', { class: 'swaphint' }, 'Click photo to change')),
+      facts, addBtn('Add fact', () => { D.facts.push({ k: 'Label', v: 'Value' }); changed(); render(); })));
+}
+function projectsSec() {
+  const list = h('ul', { class: 'projects' }, D.projects.map((p, i) => {
+    const li = h('li', editing ? { class: 'proj' } : { class: 'proj', tabindex: 0, role: 'button', 'aria-label': p.title + ': open walkthrough' },
+      h('span', { class: 'n' }, pad(i + 1)),
+      h('div', {}, h('h3', {}, p.title + ' ', h('span', { class: 'status' + (isDev(p) ? ' dev' : '') }, p.status)),
+        h('p', {}, p.blurb), h('div', { class: 'chips' }, (p.chips || []).map(c => h('span', { class: 'chip' }, c)))),
+      editing ? ctrls(D.projects, i, () => editProject(i), () => openView(i, li), p.title) : h('span', { class: 'go' }, 'Walkthrough'));
+    if (!editing) {
+      li.addEventListener('click', () => openView(i, li));
+      li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openView(i, li); } });
+    }
+    return li;
+  }));
+  const h2 = h('h2', {}, 'Projects'); h2.append(ed('small', '', 'sections.projects', false));
+  return h('section', { id: 'projects' }, h('div', { class: 'wrap sec' }, h2,
+    h('div', {}, list, addBtn('Add project', () => {
+      D.projects.push({ id: 'p' + Date.now(), title: 'New project', status: 'In progress', blurb: '', chips: [], stack: [], summary: '', steps: [], feats: [], note: '', links: [] });
+      changed(); render(); editProject(D.projects.length - 1, true);
+    }))));
+}
+function entryList(key, label) {
+  const arr = D[key];
+  return h('div', { class: 'grp' }, h('p', { class: 'sub-title' }, label),
+    h('div', { class: 'entries' }, arr.map((x, i) => h('div', { class: 'entry' },
+      h('div', { class: 'when' }, x.when),
+      h('div', {}, h('h3', {}, x.title), h('div', { class: 'where' }, x.where), h('ul', {}, (x.bullets || []).map(b => h('li', {}, boldLead(b))))),
+      editing && ctrls(arr, i, () => editEntry(key, i), null, x.title)))),
+    addBtn('Add ' + (key === 'work' ? 'job' : 'education'), () => {
+      arr.push({ when: '', title: 'New entry', where: '', bullets: [] }); changed(); render(); editEntry(key, arr.length - 1, true);
+    }));
+}
+function experienceSec() {
+  const h2 = h('h2', {}, 'Experience'); h2.append(ed('small', '', 'sections.experience', false));
+  return h('section', { id: 'experience' }, h('div', { class: 'wrap sec' }, h2, h('div', { class: 'exp-cols' }, entryList('work', 'Work'), entryList('education', 'Education'))));
+}
+function skillsSec() {
+  const h2 = h('h2', {}, 'Skills'); h2.append(ed('small', '', 'sections.skills', false));
+  const dl = h('dl', { class: 'skilltable' }, D.skills.map((s, i) => h('div', {},
+    ed('dt', '', 'skills.' + i + '.k'), ed('dd', '', 'skills.' + i + '.v', false),
+    editing && h('button', { class: 'x', title: 'Remove row', 'aria-label': 'Remove row', onclick: () => { D.skills.splice(i, 1); changed(); render(); } }, '✕'))));
+  return h('section', { id: 'skills' }, h('div', { class: 'wrap sec' }, h2, h('div', {}, dl, addBtn('Add skill row', () => { D.skills.push({ k: 'Category', v: 'Items' }); changed(); render(); }))));
+}
+function contactSec() {
+  const h2 = h('h2', {}, 'Contact'); h2.append(ed('small', '', 'sections.contact', false));
+  return h('section', { id: 'contact' }, h('div', { class: 'wrap sec' }, h2,
+    h('div', { class: 'contact-grid' }, ed('p', '', 'sections.contactText', false),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn primary', href: 'mailto:' + D.meta.email + '?subject=Hello' }, 'Send me an email'),
+        h('a', { class: 'btn', href: safeUrl(D.meta.github) }, 'GitHub'),
+        h('a', { class: 'btn', href: safeUrl(D.meta.linkedin) }, 'LinkedIn')))));
+}
+function render() {
+  document.title = D.meta.name + ' | Portfolio';
+  $('#navname').textContent = D.meta.name; $('#fname').textContent = D.meta.name; $('#floc').textContent = D.meta.location;
+  $('#navmail').href = 'mailto:' + D.meta.email; $('#year').textContent = new Date().getFullYear();
+  $('#app').replaceChildren(heroSec(), projectsSec(), experienceSec(), skillsSec(), contactSec());
+  document.body.classList.toggle('editing', editing);
+  updateBar();
+}
+
+/* ---------- project viewer ---------- */
+const dlg = $('#dlg'); let cur = 0, opener = null;
+function viewRender(i) {
+  const n = D.projects.length; if (!n) return;
+  cur = ((i % n) + n) % n; const p = D.projects[cur];
+  $('#pager').textContent = pad(cur + 1) + ' / ' + pad(n);
+  $('#dtitle').textContent = p.title; $('#dsummary').textContent = p.summary || p.blurb || '';
+  const st = $('#dstate'); st.textContent = p.status; st.className = 'status' + (isDev(p) ? ' dev' : '');
+  $('#dstack').replaceChildren(...((p.stack && p.stack.length ? p.stack : p.chips) || []).map(s => h('span', { class: 'chip' }, s)));
+  $('#dfeats').replaceChildren(...(p.feats || []).map(f => h('li', {}, f)));
+  $('#dfeatlabel').hidden = !(p.feats || []).length;
+  $('#dnote').hidden = !p.note; $('#dnote').textContent = p.note || '';
+  $('#dlinks').replaceChildren(...(p.links || []).map(([n2, u]) => h('a', { class: 'btn primary', href: safeUrl(u) }, n2)));
+  $('#dsteps').replaceChildren(...(p.steps || []).map(([a, b]) => h('li', {}, h('b', {}, a), h('span', {}, b))));
+  dlg.querySelector('.sheet').scrollTop = 0;
+}
+function openView(i, from) { opener = from; viewRender(i); if (!dlg.open) dlg.showModal(); }
+$('#dprev').onclick = () => viewRender(cur - 1);
+$('#dnext').onclick = () => viewRender(cur + 1);
+$('#dclose').onclick = () => dlg.close();
+$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) dlg.close(); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') viewRender(cur + 1); if (e.key === 'ArrowLeft') viewRender(cur - 1); });
+dlg.addEventListener('close', () => { if (opener && opener.focus) opener.focus(); });
+
+/* ---------- editor ---------- */
+const fdlg = $('#fform');
+const enc = (t, v) => (t === 'csv' ? (v || []).join(', ') : t === 'lines' ? (v || []).join('\n') : t === 'pairs' ? (v || []).map(a => a.join(' | ')).join('\n') : (v == null ? '' : String(v)));
+const dec = (t, s) => {
+  if (t === 'csv') return s.split(',').map(x => x.trim()).filter(Boolean);
+  if (t === 'lines') return s.split('\n').map(x => x.trim()).filter(Boolean);
+  if (t === 'pairs') return s.split('\n').map(x => x.trim()).filter(Boolean).map(l => { const k = l.indexOf(' | '); return k < 0 ? [l, ''] : [l.slice(0, k).trim(), l.slice(k + 3).trim()]; });
+  return s;
+};
+function openForm({ title, fields, values, intro, onSave, onDelete, onCancel, saveLabel }) {
+  $('#ftitle').textContent = title;
+  const body = $('#fbody'); body.replaceChildren();
+  if (intro) body.append(h('div', { class: 'fnote' }, intro));
+  const inputs = {};
+  for (const f of fields) {
+    const v = enc(f.type, values[f.key]); let el;
+    if (f.type === 'select') { el = h('select', {}, f.options.map(o => h('option', { value: o, selected: o === v }, o))); }
+    else if (f.type === 'text' || f.type === 'csv' || f.type === 'password') { el = h('input', { type: f.type === 'password' ? 'password' : 'text', autocomplete: 'off' }); el.value = v; }
+    else { el = h('textarea', { rows: f.rows || 4 }); el.value = v; }
+    inputs[f.key] = el;
+    body.append(h('label', { class: 'fld' }, h('span', {}, f.label), el, f.hint && h('small', {}, f.hint)));
+  }
+  const close = () => { fdlg.close(); };
+  let saved = false;
+  const btns = $('#fbtns'); btns.replaceChildren(
+    h('button', { class: 'btn primary', onclick: () => { const out = {}; for (const f of fields) out[f.key] = dec(f.type, inputs[f.key].value); saved = true; onSave(out); close(); } }, saveLabel || 'Done'),
+    h('button', { class: 'btn', onclick: close }, 'Cancel'),
+    onDelete && h('span', { class: 'spacer' }), onDelete && h('button', { class: 'btn danger', onclick: () => { saved = true; onDelete(); close(); } }, 'Delete'));
+  fdlg.onclose = () => { if (!saved && onCancel) onCancel(); };
+  fdlg.showModal(); const first = body.querySelector('input,textarea,select'); if (first) first.focus();
+}
+const PROJECT_FIELDS = [
+  { key: 'title', label: 'Title', type: 'text' },
+  { key: 'status', label: 'Status', type: 'select', options: ['Completed', 'In progress'] },
+  { key: 'blurb', label: 'Short description (shown in the list)', type: 'area', rows: 3 },
+  { key: 'chips', label: 'Tags in the list', type: 'csv', hint: 'Comma separated, e.g. Java, SQL, JDBC' },
+  { key: 'summary', label: 'Summary (top of the walkthrough)', type: 'area', rows: 3 },
+  { key: 'stack', label: 'Built with (walkthrough)', type: 'csv', hint: 'Comma separated. Leave empty to reuse the list tags.' },
+  { key: 'steps', label: 'How it works', type: 'pairs', rows: 7, hint: 'One step per line: Heading | Description' },
+  { key: 'feats', label: 'Highlights', type: 'lines', rows: 5, hint: 'One per line' },
+  { key: 'note', label: 'Note (optional)', type: 'text' },
+  { key: 'links', label: 'Links', type: 'pairs', rows: 3, hint: 'One per line: Label | https://…' }
+];
+const ENTRY_FIELDS = [
+  { key: 'when', label: 'Dates', type: 'text', hint: 'e.g. Jan 2024 – Feb 2026' },
+  { key: 'title', label: 'Title', type: 'text' },
+  { key: 'where', label: 'Organisation', type: 'text' },
+  { key: 'bullets', label: 'Bullet points', type: 'lines', rows: 7, hint: 'One per line. Start a line with "Label:" to make the label bold.' }
+];
+const DETAIL_FIELDS = [
+  { key: 'email', label: 'Email address', type: 'text', hint: 'Used by the Email me buttons. It is not shown as text on the page.' },
+  { key: 'github', label: 'GitHub URL', type: 'text' },
+  { key: 'linkedin', label: 'LinkedIn URL', type: 'text' },
+  { key: 'location', label: 'Location (footer)', type: 'text' }
+];
+function editProject(i, isNew) {
+  openForm({ title: isNew ? 'New project' : 'Edit project', fields: PROJECT_FIELDS, values: D.projects[i],
+    onSave: v => { Object.assign(D.projects[i], v); changed(); render(); },
+    onDelete: isNew ? null : () => { if (confirm('Delete this project?')) { D.projects.splice(i, 1); changed(); render(); } },
+    onCancel: () => { if (isNew) { D.projects.splice(i, 1); render(); } } });
+}
+function editEntry(key, i, isNew) {
+  openForm({ title: isNew ? 'New entry' : 'Edit entry', fields: ENTRY_FIELDS, values: D[key][i],
+    onSave: v => { Object.assign(D[key][i], v); changed(); render(); },
+    onDelete: isNew ? null : () => { D[key].splice(i, 1); changed(); render(); },
+    onCancel: () => { if (isNew) { D[key].splice(i, 1); render(); } } });
+}
+const getSettings = () => Object.assign({ repo: 'aung-myyoo/aung-myyoo.github.io', branch: 'main', token: '' }, LS.get('pf-gh') || {});
+function openSettings() {
+  openForm({ title: 'Save settings', saveLabel: 'Save settings',
+    intro: h('span', {}, 'To publish from this page you need a GitHub access token. Create one at ', h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'github.com/settings/personal-access-tokens/new'),
+      ': set "Repository access" to only this repository, and under Permissions set "Contents" to "Read and write". Paste the token below. It is stored only in this browser and can be revoked on GitHub at any time.'),
+    fields: [{ key: 'repo', label: 'Repository', type: 'text' }, { key: 'branch', label: 'Branch', type: 'text' }, { key: 'token', label: 'Access token', type: 'password' }],
+    values: getSettings(), onSave: v => { LS.set('pf-gh', { repo: v.repo.trim(), branch: v.branch.trim() || 'main', token: v.token.trim() }); say('Settings saved.', 'ok'); } });
+}
+function openDetails() {
+  openForm({ title: 'Site details', fields: DETAIL_FIELDS, values: D.meta, onSave: v => { Object.assign(D.meta, v); changed(); render(); } });
+}
+
+/* GitHub save */
+const toB64 = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function gh(path, opts = {}) {
+  const s = getSettings();
+  const r = await fetch('https://api.github.com/repos/' + s.repo + path, Object.assign({}, opts, {
+    headers: Object.assign({ Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer ' + s.token }, opts.headers || {})
+  }));
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; try { e.body = await r.json(); } catch (x) {} throw e; }
+  return r.json();
+}
+const serialize = o => JSON.stringify(o, null, 1).replace(/</g, '\\u003c');
+async function save() {
+  const s = getSettings();
+  if (!s.token) { openSettings(); return; }
+  setBusy(true); say('Saving…');
+  try {
+    const cur2 = await gh('/contents/index.html?ref=' + encodeURIComponent(s.branch));
+    let html = fromB64(cur2.content);
+    const re = /(<script type="application\/json" id="site-data">)[\s\S]*?(<\/script>)/;
+    if (!re.test(html)) throw new Error('Could not find the content block in the live page.');
+    html = html.replace(re, (m, a, b) => a + '\n' + serialize(D) + '\n' + b);
+    await gh('/contents/index.html', { method: 'PUT', body: JSON.stringify({ message: 'Update portfolio content (in-page editor)', content: toB64(html), sha: cur2.sha, branch: s.branch }) });
+    if (pendingPhoto) {
+      let sha; try { sha = (await gh('/contents/photo.jpg?ref=' + encodeURIComponent(s.branch))).sha; } catch (e) { if (e.status !== 404) throw e; }
+      await gh('/contents/photo.jpg', { method: 'PUT', body: JSON.stringify({ message: 'Update photo (in-page editor)', content: pendingPhoto.split(',')[1], sha, branch: s.branch }) });
+      pendingPhoto = null; photoStamp = '?v=' + Date.now();
+    }
+    base = clone(D); dirty = false; LS.del('pf-draft'); render();
+    say('Saved. The live site updates in about a minute.', 'ok');
+  } catch (e) {
+    const why = e.status === 401 ? 'GitHub rejected the token. Check it in Settings.' : e.status === 403 || e.status === 404 ? 'No access. Check the repository name and that the token has Contents: Read and write.' : e.status === 409 || e.status === 422 ? 'The live page changed while you were editing. Reload and try again.' : (e.message || 'Could not save.');
+    say(why, 'err');
+  }
+  setBusy(false);
+}
+function discard() {
+  if (dirty && !confirm('Discard all unsaved changes?')) return;
+  LS.del('pf-draft'); D = clone(base); pendingPhoto = null; dirty = false; render(); say('Changes discarded.');
+}
+function exitEditor() {
+  if (dirty && !confirm('You have unsaved changes (kept as a draft on this device). Leave the editor?')) return;
+  location.href = location.pathname;
+}
+let bar, barMsg;
+function buildBar() {
+  barMsg = h('span', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  bar = h('div', { id: 'bar' }, barMsg,
+    h('button', { onclick: openDetails }, 'Site details'),
+    h('button', { onclick: openSettings }, 'Settings'),
+    h('button', { onclick: discard }, 'Discard'),
+    h('button', { class: 'save', id: 'savebtn', onclick: save }, 'Save to live site'),
+    h('button', { onclick: exitEditor }, 'Exit'));
+  document.body.append(bar);
+}
+function say(t, kind) { if (!barMsg) return; barMsg.textContent = t; barMsg.className = 'msg ' + (kind || ''); }
+function setBusy(b) { const s = $('#savebtn'); if (s) s.disabled = b; }
+function updateBar() { if (bar && !/Saving|Saved|rejected|No access|changed while|Could not/.test(barMsg.textContent)) say(dirty ? 'Unsaved changes (kept as a draft here)' : 'Editing: click any dashed text to change it'); }
+
+if (editing) {
+  buildBar();
+  document.addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.path) { set(D, t.dataset.path, t.textContent); dirty = true; clearTimeout(draftTimer); draftTimer = setTimeout(() => LS.set('pf-draft', { data: D, photo: pendingPhoto }), 300); if (barMsg && !/Unsaved/.test(barMsg.textContent)) say('Unsaved changes (kept as a draft here)'); } });
+  document.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset && t.dataset.single) { e.preventDefault(); t.blur(); } });
+  document.addEventListener('paste', e => { const t = e.target; if (t.dataset && t.dataset.path && PLAIN !== 'plaintext-only') { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); } });
+  fdlg.addEventListener('click', e => { if (e.target === $('#foverlay')) fdlg.close(); });
+  $('#photofile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const side = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = 480;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 480, 480);
+      pendingPhoto = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); changed(); render(); say('New photo ready. Save to publish it.');
+    };
+    img.onerror = () => say('That file could not be read as an image.', 'err');
+    img.src = url; e.target.value = '';
   });
-  $('dprev').onclick = () => render(cur - 1);
-  $('dnext').onclick = () => render(cur + 1);
-  $('dclose').onclick = () => dlg.close();
-  $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) dlg.close(); });
-  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') render(cur + 1); if (e.key === 'ArrowLeft') render(cur - 1); });
-  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+  if (dirty) setTimeout(() => say('Draft restored from your last session'), 0);
+}
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e' && !EDIT) { e.preventDefault(); location.search = '?edit'; } });
+
+render();
+
 </script>
 </body>
 </html>
