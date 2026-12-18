@@ -19,7 +19,7 @@
       --accent: #8fb3e8; --accent-soft: #172236; --on-accent: #0c1018; --amber: #e3b25a; --amber-soft: #2a2110; }
   }
   * { box-sizing: border-box; }
-  html { font-size: clamp(16px, 0.25vw + 13px, 22px); scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { font-size: clamp(16px, 0.5vw + 8.6px, 28px); scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-wrap: break-word; }
   body:has(dialog[open]) { overflow: hidden; }
   h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
@@ -27,7 +27,7 @@
   a { color: inherit; }
   button { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .wrap { width: 100%; max-width: 70rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .wrap { width: 100%; max-width: 90rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
   .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: .5rem; background: var(--bg); padding: .4rem .8rem; z-index: 60; }
 
   /* top bar */
@@ -43,9 +43,9 @@
   .btn.primary:hover { filter: brightness(1.12); }
 
   /* intro */
-  .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 8vw, 7rem); padding-bottom: clamp(3rem, 6vw, 5rem); align-items: start; }
+  .intro { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 8vw, 7rem); padding-bottom: clamp(3rem, 6vw, 5rem); align-items: start; }
   .eyebrow { font: 500 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 1rem; }
-  h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+  h1 { font-size: clamp(2.2rem, 4.2vw, 4.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
   .role { font-size: clamp(1.1rem, 1vw + .85rem, 1.5rem); color: var(--accent); font-weight: 550; margin: .6rem 0 0; }
   .summary { color: var(--muted); font-size: 1.1rem; max-width: 38em; margin: 1.25rem 0 1.75rem; }
   .row { display: flex; gap: .6rem; flex-wrap: wrap; }
@@ -56,7 +56,7 @@
 
   /* sections */
   section { padding: clamp(2.5rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
-  .sec { display: grid; grid-template-columns: 12rem 1fr; gap: clamp(1rem, 4vw, 4rem); }
+  .sec { display: grid; grid-template-columns: 13rem 1fr; gap: clamp(1rem, 4vw, 4rem); }
   .sec > h2 { font: 600 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding-top: .35rem; }
   .sec > h2 small { display: block; margin-top: .5rem; font: 400 .9rem var(--font); letter-spacing: 0; text-transform: none; color: var(--faint); line-height: 1.5; }
 
@@ -128,6 +128,16 @@
   .note { margin: 1.5rem 0 0; padding: .8rem 1rem; background: var(--bg2); border-left: 3px solid var(--accent); border-radius: .25rem; color: var(--muted); font-size: .95rem; }
   .sfoot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
+  @media (min-width: 1280px) {
+    .projects { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    .proj { margin: 0; padding-left: 0; padding-right: 0; }
+    .proj:hover { background: transparent; }
+    .proj:hover h3 { color: var(--accent); }
+    .exp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .exp-cols .sub-title { margin-top: 0; }
+    .exp-cols .entry { grid-template-columns: 1fr; gap: .25rem; }
+    .skilltable { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+  }
   @media (max-width: 900px) {
     .intro, .sec { grid-template-columns: 1fr; }
     .sec { gap: 1.25rem; }
@@ -235,7 +245,8 @@
   <section id="experience">
     <div class="wrap sec">
       <h2>Experience<small>Work and education.</small></h2>
-      <div>
+      <div class="exp-cols">
+        <div class="grp">
         <p class="sub-title">Work</p>
         <div class="entries">
           <div class="entry"><div class="when">Jan 2024 – Feb 2026</div><div>
@@ -245,6 +256,8 @@
             <h3>Senior Bartender</h3><div class="where">Lahpet Burmese Food Limited, London</div>
             <ul><li>Delivered excellent customer service in a busy, high-pressure environment.</li><li>Processed customer orders and payments accurately.</li><li>Recommended products and helped customers with menu selections.</li><li>Worked closely with the team to keep service efficient.</li></ul></div></div>
         </div>
+        </div>
+        <div class="grp">
         <p class="sub-title">Education</p>
         <div class="entries">
           <div class="entry"><div class="when">Sep 2025 – Jun 2028</div><div>
@@ -253,6 +266,7 @@
           <div class="entry"><div class="when">Jan 2024 – Sep 2024</div><div>
             <h3>International Foundation Programme</h3><div class="where">ONCAMPUS London South Bank University</div>
             <ul><li>Physics, Mathematics, Skills for Science, Minor in Further Mathematics.</li><li>GPA 4.15/5.0.</li></ul></div></div>
+        </div>
         </div>
       </div>
     </div>
