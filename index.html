@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aung Myo Thet | Portfolio</title>
+<meta name="description" content="Aung Myo Thet, BSc Computer Science student at Queen Mary, University of London. Java, SQL and web projects.">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f4f7fb; --text: #14202e; --muted: #56657a;
+    --accent: #1f5fa6; --border: #dce4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e141b; --surface: #16202b; --text: #e8eef5; --muted: #9aabbd; --accent: #6aa9ea; --border: #263444; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  header.nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 5; }
+  header.nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+  header.nav strong { font-size: 1.05rem; }
+  header.nav nav { display: flex; gap: 16px; font-size: .95rem; flex-wrap: wrap; }
+  .hero { padding: 72px 0 48px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 8px; line-height: 1.1; }
+  .hero p.role { font-size: 1.25rem; color: var(--accent); margin: 0 0 16px; font-weight: 600; }
+  .hero p.lead { max-width: 620px; color: var(--muted); margin: 0 0 24px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); font-weight: 600; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { text-decoration: none; opacity: .85; }
+  section { padding: 48px 0; border-top: 1px solid var(--border); }
+  h2 { margin: 0 0 24px; font-size: 1.6rem; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .tag { font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--accent); }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .item { margin-bottom: 24px; }
+  .item:last-child { margin-bottom: 0; }
+  .item h3 { margin: 0; font-size: 1.1rem; }
+  .item ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .skills dt { font-weight: 700; margin-top: 16px; }
+  .skills dd { margin: 4px 0 0; color: var(--muted); }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .9rem; }
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <strong>Aung Myo Thet</strong>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Aung Myo Thet</h1>
+    <p class="role">Computer Science student · Software developer</p>
+    <p class="lead">I'm a second-year BSc Computer Science student at Queen Mary, University of London. I build Java, SQL and web applications, and I like turning real-world workflows into software that people use.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
+    </div>
+  </div>
+
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p>I started my degree at Queen Mary in September 2025, after an International Foundation Programme at ONCAMPUS London South Bank University (GPA 4.15/5.0) covering Physics, Mathematics and Further Mathematics.</p>
+    <p>Alongside my studies I spent over two years working in London hospitality, as a Hospitality Supervisor and Senior Bartender. That taught me to lead a team, stay calm under pressure and communicate clearly. It also gave me first-hand insight into the scheduling and coordination problems that my Operations Management System project tries to solve.</p>
+    <h3 style="margin-top:24px">Education</h3>
+    <div class="item">
+      <strong>Queen Mary, University of London</strong> · BSc Computer Science <span class="meta">(Sep 2025 – Jun 2028)</span>
+      <div class="meta">Object-Oriented Programming, Procedural Programming, Computer Systems &amp; Networking, Logic &amp; Discrete Structures, Web Development, Information Systems Analysis</div>
+    </div>
+    <div class="item">
+      <strong>ONCAMPUS London South Bank University</strong> · International Foundation Programme <span class="meta">(Jan 2024 – Sep 2024)</span>
+      <div class="meta">Physics, Mathematics, Skills for Science, Minor in Further Mathematics · GPA 4.15/5.0</div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Operations Management System</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">OOP</span></div>
+        <ul>
+          <li>Software application to improve hospitality operations and staff coordination.</li>
+          <li>Features for scheduling, task management and operational tracking.</li>
+          <li>Object-oriented design with database integration for workflow efficiency.</li>
+          <li>In progress: scheduling and operational workflow features.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Student Management System</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">SQL</span></div>
+        <ul>
+          <li>Console-based application for managing student records.</li>
+          <li>Full CRUD operations backed by a SQL database.</li>
+          <li>Object-oriented principles for maintainable code structure.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Personal Portfolio Website</h3>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <ul>
+          <li>Responsive site showcasing my projects and technical skills.</li>
+          <li>Interactive UI elements written in JavaScript.</li>
+          <li>Layout tuned for desktop and mobile. You're looking at it.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="meta" style="margin-top:16px">More code on <a href="https://github.com/aung-myyoo">github.com/aung-myyoo</a>.</p>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <dl class="skills" style="margin:0">
+      <dt>Programming languages</dt><dd>Java, JavaScript, SQL, PHP</dd>
+      <dt>Web technologies</dt><dd>HTML, CSS, JavaScript, PHP</dd>
+      <dt>Technical concepts</dt><dd>Object-Oriented Programming, Algorithms, Computer Systems, Networking, Logic &amp; Discrete Mathematics, AI Research</dd>
+      <dt>Tools</dt><dd>Git, GitHub, VS Code, Jupyter Notebook, Wireshark</dd>
+      <dt>Soft skills</dt><dd>Leadership, Team Management, Problem Solving, Communication, Customer Service, Critical Thinking</dd>
+    </dl>
+  </section>
+
+  <section id="experience" class="reveal">
+    <h2>Experience</h2>
+    <div class="item">
+      <h3>Hospitality Supervisor &amp; Team Management · Supawan Thai Food Limited, London</h3>
+      <div class="meta">Jan 2024 – Feb 2026</div>
+      <ul>
+        <li>Supervised daily operations and supported the team through busy service periods.</li>
+        <li>Resolved customer enquiries professionally and kept service standards high.</li>
+        <li>Handled cash, payments and end-of-shift procedures.</li>
+        <li>Trained new staff members.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>Senior Bartender · Lahpet Burmese Food Limited, London</h3>
+      <div class="meta">Aug 2024 – Aug 2025</div>
+      <ul>
+        <li>Delivered excellent customer service in a busy, high-pressure environment.</li>
+        <li>Processed orders and payments accurately.</li>
+        <li>Recommended products and helped customers with menu choices.</li>
+        <li>Worked closely with the team to keep service efficient.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p>I'm open to internships, placements and collaboration. Get in touch:</p>
+    <ul class="contact-list">
+      <li>Email: <a href="mailto:aungmyothet672@gmail.com">aungmyothet672@gmail.com</a></li>
+      <li>GitHub: <a href="https://github.com/aung-myyoo">github.com/aung-myyoo</a></li>
+      <li>LinkedIn: <a href="https://linkedin.com/in/aungmyyothet">linkedin.com/in/aungmyyothet</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>© <span id="y"></span> Aung Myo Thet · London, UK</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
