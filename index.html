@@ -7,244 +7,320 @@
 <meta name="description" content="Aung Myo Thet, BSc Computer Science student at Queen Mary, University of London. Java, SQL and web projects.">
 <style>
   :root {
-    --bg: #ffffff; --surface: #f4f7fb; --text: #14202e; --muted: #56657a;
-    --accent: #1f5fa6; --border: #dce4ee;
+    --bg: #f5f1ea; --surface: #ebe5da; --text: #1a1814; --muted: #5f594f;
+    --accent: #b4492f; --line: #d6cdbd; --ink: #1a1814;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e141b; --surface: #16202b; --text: #e8eef5; --muted: #9aabbd; --accent: #6aa9ea; --border: #263444; }
+    :root { --bg: #16140f; --surface: #211e17; --text: #f0ebe1; --muted: #a39b8b; --accent: #e08466; --line: #332f26; --ink: #f0ebe1; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-  header.nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 5; }
-  header.nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
-  header.nav strong { font-size: 1.05rem; }
-  header.nav nav { display: flex; gap: 16px; font-size: .95rem; flex-wrap: wrap; }
-  .hero { padding: 72px 0 48px; }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 8px; line-height: 1.1; }
-  .hero p.role { font-size: 1.25rem; color: var(--accent); margin: 0 0 16px; font-weight: 600; }
-  .hero p.lead { max-width: 620px; color: var(--muted); margin: 0 0 24px; }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); font-weight: 600; }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn:hover { text-decoration: none; opacity: .85; }
-  section { padding: 48px 0; border-top: 1px solid var(--border); }
-  h2 { margin: 0 0 24px; font-size: 1.6rem; }
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
-  .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
-  .tag { font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--accent); }
-  .meta { color: var(--muted); font-size: .9rem; }
-  .item { margin-bottom: 24px; }
-  .item:last-child { margin-bottom: 0; }
-  .item h3 { margin: 0; font-size: 1.1rem; }
-  .item ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
-  .skills dt { font-weight: 700; margin-top: 16px; }
-  .skills dd { margin: 4px 0 0; color: var(--muted); }
-  footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .9rem; }
-  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--bg); padding: 6px 10px; z-index: 20; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: .95rem; flex-wrap: wrap; }
+  .nav a { text-decoration: none; color: var(--muted); } .nav a:hover { color: var(--text); }
+  .nav a.pill { color: var(--bg); }
+  .pill { text-decoration: none; padding: 8px 18px; border-radius: 999px; background: var(--ink); font-size: .9rem; }
+
+  /* hero */
+  .hero { padding: 96px 16px 80px; }
+  .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 20px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(2.6rem, 7.5vw, 5.2rem); max-width: 14ch; }
+  .hero .lead { max-width: 56ch; color: var(--muted); font-size: 1.2rem; margin: 28px 0 36px; }
+  .btn { display: inline-block; text-decoration: none; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--ink); font-weight: 600; font-size: .95rem; }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn:hover { opacity: .8; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* sections */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); margin-bottom: 16px; }
+  .sub { color: var(--muted); max-width: 60ch; margin: 0 0 40px; }
+  .two { display: grid; gap: 40px; grid-template-columns: 1fr 1.6fr; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 16px; } }
+
+  /* project slider */
+  .sliderbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .counter { font-family: var(--serif); font-size: 1.1rem; color: var(--muted); }
+  .counter b { color: var(--text); }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+  .arrows button:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+  .arrows button:disabled { opacity: .3; cursor: default; }
+  .track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 min(100%, 460px); scroll-snap-align: start; background: var(--surface); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-height: 520px; }
+  .slide svg { width: 100%; height: 170px; color: var(--ink); }
+  .slide .n { font-family: var(--serif); color: var(--accent); font-size: .95rem; }
+  .slide h3 { font-size: 1.5rem; }
+  .slide p { margin: 0; color: var(--muted); }
+  .slide ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .slide .meta { margin-top: auto; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .slide a.more { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* lists, experience, skills */
+  .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .cols h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  ul.plain { margin: 0; padding-left: 18px; color: var(--muted); }
+  ul.plain li { margin-bottom: 6px; }
+  .when { color: var(--muted); font-size: .9rem; }
+  .role { padding: 28px 0; border-top: 1px solid var(--line); display: grid; gap: 8px 40px; grid-template-columns: 1fr 1.6fr; }
+  .role:first-of-type { border-top: 0; padding-top: 0; }
+  .role h3 { font-size: 1.3rem; }
+  @media (max-width: 800px) { .role { grid-template-columns: 1fr; } }
+
+  /* faq */
+  details { border-top: 1px solid var(--line); padding: 20px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-family: var(--serif); font-size: 1.25rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 12px 0 0; max-width: 62ch; }
+
+  /* footer */
+  footer { background: var(--ink); color: var(--bg); padding: 64px 0 40px; margin-top: 40px; }
+  footer .cols a { display: block; text-decoration: none; opacity: .8; margin-bottom: 6px; } footer .cols a:hover { opacity: 1; }
+  footer h3 { font-size: 1rem; font-family: var(--sans); opacity: .6; font-weight: 600; }
+  footer .big { font-family: var(--serif); font-size: 1.6rem; max-width: 22ch; margin: 0 0 40px; }
+  footer small { display: block; margin-top: 40px; opacity: .6; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-  /* project showcase */
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: -8px 0 24px; }
-  .chip { font: inherit; font-size: .9rem; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
-  .showcase { display: grid; gap: 24px; }
-  .proj { display: grid; grid-template-columns: 1.05fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
-  .proj:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(20,32,46,.12); }
-  .proj[hidden] { display: none; }
-  .proj .visual { background: linear-gradient(135deg, #153e6e, #1f5fa6 60%, #3b82c4); display: flex; align-items: center; justify-content: center; padding: 24px; min-height: 240px; }
-  .proj .visual svg { width: 100%; max-width: 380px; height: auto; }
-  .proj .body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-  .proj .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
-  .badge.live { border-color: #2f9e5b; color: #2f9e5b; }
-  .proj h3 { margin: 0; font-size: 1.3rem; }
-  .proj p { margin: 0; color: var(--muted); }
-  .proj .feat { margin: 0; padding-left: 18px; color: var(--muted); }
-  .proj .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
-  .proj .links .btn { padding: 6px 14px; font-size: .9rem; }
-  .proj.featured { grid-template-columns: 1fr; }
-  .proj.featured .visual { min-height: 280px; }
-  @media (min-width: 760px) { .proj.featured { grid-template-columns: 1.05fr 1fr; } }
-  @media (max-width: 759px) { .proj { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="wrap">
-    <strong>Aung Myo Thet</strong>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="brand" href="#top">Aung Myo Thet</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="pill" href="#contact">Get in touch</a>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>Aung Myo Thet</h1>
-    <p class="role">Computer Science student · Software developer</p>
-    <p class="lead">I'm a second-year BSc Computer Science student at Queen Mary, University of London. I build Java, SQL and web applications, and I like turning real-world workflows into software that people use.</p>
-    <div class="btns">
-      <a class="btn primary" href="#projects">View projects</a>
+<main id="main">
+  <div class="wrap hero" id="top">
+    <p class="eyebrow">Computer Science · Queen Mary, University of London</p>
+    <h1>Building software that solves real problems.</h1>
+    <p class="lead">I'm a second-year BSc Computer Science student who builds Java, SQL and web applications. I like turning real-world workflows, like running a busy restaurant floor, into software people actually use.</p>
+    <div class="row">
+      <a class="btn solid" href="#work">View my work</a>
       <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
       <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
     </div>
   </div>
 
-  <section id="about" class="reveal">
-    <h2>About</h2>
-    <p>I started my degree at Queen Mary in September 2025, after an International Foundation Programme at ONCAMPUS London South Bank University (GPA 4.15/5.0) covering Physics, Mathematics and Further Mathematics.</p>
-    <p>Alongside my studies I spent over two years working in London hospitality, as a Hospitality Supervisor and Senior Bartender. That taught me to lead a team, stay calm under pressure and communicate clearly. It also gave me first-hand insight into the scheduling and coordination problems that my Operations Management System project tries to solve.</p>
-    <h3 style="margin-top:24px">Education</h3>
-    <div class="item">
-      <strong>Queen Mary, University of London</strong> · BSc Computer Science <span class="meta">(Sep 2025 – Jun 2028)</span>
-      <div class="meta">Object-Oriented Programming, Procedural Programming, Computer Systems &amp; Networking, Logic &amp; Discrete Structures, Web Development, Information Systems Analysis</div>
-    </div>
-    <div class="item">
-      <strong>ONCAMPUS London South Bank University</strong> · International Foundation Programme <span class="meta">(Jan 2024 – Sep 2024)</span>
-      <div class="meta">Physics, Mathematics, Skills for Science, Minor in Further Mathematics · GPA 4.15/5.0</div>
-    </div>
-  </section>
+  <section id="work" class="reveal">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="sub">Five projects across Java, SQL and the web. Swipe or use the arrows.</p>
+      <div class="sliderbar">
+        <div class="counter" aria-live="polite"><b id="cur">01</b> / <span id="tot">05</span></div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous project">←</button>
+          <button id="next" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="Projects">
 
-  <section id="projects" class="reveal">
-    <h2>Projects</h2>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button class="chip" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" data-f="java" aria-pressed="false">Java &amp; SQL</button>
-      <button class="chip" data-f="web" aria-pressed="false">Web</button>
-    </div>
-    <div class="showcase">
-      <article class="proj featured" data-cat="java">
-        <div class="visual"><svg viewBox="0 0 380 220" role="img" aria-label="Operations Management System architecture"><rect x="1" y="1" width="378" height="218" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><circle cx="18" cy="16" r="4" fill="#ff6b6b"/><circle cx="32" cy="16" r="4" fill="#ffd166"/><circle cx="46" cy="16" r="4" fill="#6bdc8b"/><rect x="40" y="44" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Scheduling &amp; task views</text><text x="190" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">staff rotas · task assignment · tracking</text><path d="M190 88 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="102" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Java application layer</text><text x="190" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">object-oriented domain model</text><path d="M190 146 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="160" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">SQL database</text><text x="190" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">shifts · staff · tasks</text></svg></div>
-        <div class="body">
-          <div class="top"><span class="badge ">In development</span></div>
+        <article class="slide">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calendar grid with a clock">
+            <rect x="30" y="30" width="170" height="120" rx="10"/><path d="M30 62h170M70 30v-14M160 30v-14"/>
+            <path d="M52 86h24M92 86h24M132 86h24M52 112h24M92 112h24"/><circle cx="226" cy="118" r="38"/><path d="M226 96v22l16 10" stroke="#b4492f"/>
+          </svg>
+          <span class="n">01 · In development</span>
           <h3>Operations Management System</h3>
-          <p>A software application that improves hospitality operations and staff coordination, informed by my own experience supervising restaurant teams.</p>
-          <ul class="feat"><li>Scheduling, task management and operational tracking</li><li>Object-oriented design with database integration</li><li>Currently building out scheduling and workflow features</li></ul>
-          <div class="tags"><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">OOP</span></div>
-          <div class="links"><a class="btn primary" href="https://github.com/aung-myyoo">GitHub profile</a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="java">
-        <div class="visual"><svg viewBox="0 0 380 220" role="img" aria-label="Student Management System architecture"><rect x="1" y="1" width="378" height="218" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><circle cx="18" cy="16" r="4" fill="#ff6b6b"/><circle cx="32" cy="16" r="4" fill="#ffd166"/><circle cx="46" cy="16" r="4" fill="#6bdc8b"/><rect x="40" y="44" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Console menu</text><text x="190" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">add · view · update · delete</text><path d="M190 88 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="102" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Java classes</text><text x="190" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">object-oriented record handling</text><path d="M190 146 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="160" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">SQL database</text><text x="190" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">student records</text></svg></div>
-        <div class="body">
-          <div class="top"><span class="badge ">Completed</span></div>
+          <p>A software application that improves hospitality operations and staff coordination, shaped by my own experience supervising restaurant teams.</p>
+          <ul><li>Scheduling, task management and operational tracking</li><li>Object-oriented design with database integration</li><li>Now building out scheduling and workflow features</li></ul>
+          <div class="meta"><span>Java · SQL · OOP</span><a class="more" href="https://github.com/aung-myyoo">GitHub profile</a></div>
+        </article>
+
+        <article class="slide">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Database cylinder with a record list">
+            <ellipse cx="90" cy="40" rx="55" ry="16"/><path d="M35 40v80c0 9 25 16 55 16s55-7 55-16V40M35 80c0 9 25 16 55 16s55-7 55-16"/>
+            <path d="M180 50h90M180 80h90M180 110h60"/><circle cx="170" cy="50" r="2" fill="#b4492f" stroke="#b4492f"/><circle cx="170" cy="80" r="2" fill="#b4492f" stroke="#b4492f"/><circle cx="170" cy="110" r="2" fill="#b4492f" stroke="#b4492f"/>
+          </svg>
+          <span class="n">02 · Completed</span>
           <h3>Student Management System</h3>
-          <p>A console-based application for managing student records end to end.</p>
-          <ul class="feat"><li>Full CRUD operations backed by a SQL database</li><li>Object-oriented structure for maintainable code</li></ul>
-          <div class="tags"><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">CRUD</span></div>
-          <div class="links"><a class="btn primary" href="https://github.com/aung-myyoo">GitHub profile</a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="web">
-        <div class="visual"><svg viewBox="0 0 380 220" role="img" aria-label="Weather app flow"><rect x="1" y="1" width="378" height="218" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><circle cx="18" cy="16" r="4" fill="#ff6b6b"/><circle cx="32" cy="16" r="4" fill="#ffd166"/><circle cx="46" cy="16" r="4" fill="#6bdc8b"/><rect x="40" y="44" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">City search</text><text x="190" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">type a city name</text><path d="M190 88 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="102" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">JavaScript + fetch</text><text x="190" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">calls the Open-Meteo API</text><path d="M190 146 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="160" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Forecast view</text><text x="190" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">current conditions + four days</text></svg></div>
-        <div class="body">
-          <div class="top"><span class="badge live">Completed</span></div>
+          <p>A console-based application for managing student records from start to finish.</p>
+          <ul><li>Full CRUD operations backed by a SQL database</li><li>Object-oriented structure for maintainable code</li></ul>
+          <div class="meta"><span>Java · SQL · CRUD</span><a class="more" href="https://github.com/aung-myyoo">GitHub profile</a></div>
+        </article>
+
+        <article class="slide">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sun behind a cloud">
+            <circle cx="110" cy="70" r="28" stroke="#b4492f"/><path d="M110 22v10M62 70H52M76 36l7 7M144 36l-7 7"/>
+            <path d="M120 130h110a28 28 0 0 0 0-56 38 38 0 0 0-72 8 24 24 0 0 0-38 48z" fill="var(--surface)"/>
+          </svg>
+          <span class="n">03 · Completed</span>
           <h3>Weather App</h3>
           <p>Search by city for current conditions and a four-day forecast.</p>
-          <ul class="feat"><li>Fetches live data from the Open-Meteo API</li><li>Clean, responsive interface</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
-          <div class="links"><a class="btn primary" href="https://github.com/aung-myyoo/weather-app">Source code</a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="web">
-        <div class="visual"><svg viewBox="0 0 380 220" role="img" aria-label="Calculator flow"><rect x="1" y="1" width="378" height="218" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><circle cx="18" cy="16" r="4" fill="#ff6b6b"/><circle cx="32" cy="16" r="4" fill="#ffd166"/><circle cx="46" cy="16" r="4" fill="#6bdc8b"/><rect x="40" y="44" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Keypad + keyboard</text><text x="190" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">click or type to calculate</text><path d="M190 88 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="102" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">JavaScript logic</text><text x="190" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">decimal arithmetic · percentages</text><path d="M190 146 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="160" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">Responsive display</text><text x="190" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">works on desktop and mobile</text></svg></div>
-        <div class="body">
-          <div class="top"><span class="badge live">Completed</span></div>
+          <ul><li>Fetches live data from the Open-Meteo API</li><li>Clean, responsive interface</li></ul>
+          <div class="meta"><span>JavaScript · API</span><a class="more" href="https://github.com/aung-myyoo/weather-app">Source code</a></div>
+        </article>
+
+        <article class="slide">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calculator keypad">
+            <rect x="85" y="12" width="130" height="146" rx="12"/><rect x="100" y="26" width="100" height="30" rx="5"/>
+            <circle cx="112" cy="82" r="6"/><circle cx="150" cy="82" r="6"/><circle cx="188" cy="82" r="6"/>
+            <circle cx="112" cy="106" r="6"/><circle cx="150" cy="106" r="6"/><circle cx="188" cy="106" r="6" stroke="#b4492f"/>
+            <circle cx="112" cy="130" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="188" cy="130" r="6" stroke="#b4492f"/>
+          </svg>
+          <span class="n">04 · Completed</span>
           <h3>Calculator</h3>
           <p>A responsive calculator with keyboard controls, decimal arithmetic and percentages.</p>
-          <ul class="feat"><li>Works with mouse, touch and keyboard</li><li>Handles decimals and percentage calculations</li></ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
-          <div class="links"><a class="btn primary" href="https://github.com/aung-myyoo/calculator">Source code</a></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="web">
-        <div class="visual"><svg viewBox="0 0 380 220" role="img" aria-label="Portfolio website layers"><rect x="1" y="1" width="378" height="218" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><circle cx="18" cy="16" r="4" fill="#ff6b6b"/><circle cx="32" cy="16" r="4" fill="#ffd166"/><circle cx="46" cy="16" r="4" fill="#6bdc8b"/><rect x="40" y="44" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">HTML structure</text><text x="190" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">semantic, accessible markup</text><path d="M190 88 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="102" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">CSS layout</text><text x="190" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">responsive, light and dark themes</text><path d="M190 146 v14 m-5 -5 l5 5 l5 -5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="160" width="300" height="42" rx="8" fill="rgba(255,255,255,.95)"/><text x="190" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#153e6e">JavaScript</text><text x="190" y="194" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#56657a">scroll reveals · interactions</text></svg></div>
-        <div class="body">
-          <div class="top"><span class="badge live">Completed</span></div>
+          <ul><li>Works with mouse, touch and keyboard</li><li>Handles decimals and percentage calculations</li></ul>
+          <div class="meta"><span>JavaScript · HTML · CSS</span><a class="more" href="https://github.com/aung-myyoo/calculator">Source code</a></div>
+        </article>
+
+        <article class="slide">
+          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Browser window with code brackets">
+            <rect x="30" y="20" width="240" height="130" rx="10"/><path d="M30 48h240"/><circle cx="48" cy="34" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="76" cy="34" r="3"/>
+            <path d="M120 78l-26 22 26 22M180 78l26 22-26 22"/><path d="M164 72l-28 56" stroke="#b4492f"/>
+          </svg>
+          <span class="n">05 · Completed</span>
           <h3>Personal Portfolio Website</h3>
-          <p>The site you are on: a responsive portfolio with interactive elements and light and dark themes.</p>
-          <ul class="feat"><li>Layout tuned for desktop and mobile</li><li>Scroll animations that respect reduced-motion settings</li></ul>
-          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-          <div class="links"><a class="btn primary" href="https://github.com/aung-myyoo/aung-myyoo.github.io">Source code</a></div>
-        </div>
-      </article>
+          <p>The site you are on: responsive, accessible, with light and dark themes and no frameworks.</p>
+          <ul><li>Layout tuned for desktop and mobile</li><li>Animations respect reduced-motion settings</li></ul>
+          <div class="meta"><span>HTML · CSS · JavaScript</span><a class="more" href="https://github.com/aung-myyoo/aung-myyoo.github.io">Source code</a></div>
+        </article>
+
+      </div>
     </div>
-    <p class="meta" style="margin-top:16px">More code on <a href="https://github.com/aung-myyoo">github.com/aung-myyoo</a>.</p>
   </section>
 
-  <section id="skills" class="reveal">
-    <h2>Skills</h2>
-    <dl class="skills" style="margin:0">
-      <dt>Programming languages</dt><dd>Java, JavaScript, SQL, PHP</dd>
-      <dt>Web technologies</dt><dd>HTML, CSS, JavaScript, PHP</dd>
-      <dt>Technical concepts</dt><dd>Object-Oriented Programming, Algorithms, Computer Systems, Networking, Logic &amp; Discrete Mathematics, AI Research</dd>
-      <dt>Tools</dt><dd>Git, GitHub, VS Code, Jupyter Notebook, Wireshark</dd>
-      <dt>Soft skills</dt><dd>Leadership, Team Management, Problem Solving, Communication, Customer Service, Critical Thinking</dd>
-    </dl>
+  <section id="about" class="reveal">
+    <div class="wrap two">
+      <h2>About</h2>
+      <div>
+        <p style="margin-top:0">I started my degree at Queen Mary in September 2025, after an International Foundation Programme at ONCAMPUS London South Bank University, where I finished with a GPA of 4.15/5.0 in Physics, Mathematics and Further Mathematics.</p>
+        <p>Alongside my studies I worked in London hospitality for over two years. That taught me to lead a team, stay calm under pressure and communicate clearly. It also showed me, first-hand, the scheduling and coordination problems my Operations Management System sets out to solve.</p>
+        <div class="cols" style="margin-top:32px">
+          <div>
+            <h3>Queen Mary, University of London</h3>
+            <p class="when" style="margin:0 0 8px">BSc Computer Science · Sep 2025 – Jun 2028</p>
+            <ul class="plain"><li>Object-Oriented Programming</li><li>Procedural Programming</li><li>Computer Systems &amp; Networking</li><li>Logic &amp; Discrete Structures</li><li>Web Development</li><li>Information Systems Analysis</li></ul>
+          </div>
+          <div>
+            <h3>ONCAMPUS London South Bank University</h3>
+            <p class="when" style="margin:0 0 8px">International Foundation Programme · Jan – Sep 2024</p>
+            <ul class="plain"><li>Physics</li><li>Mathematics</li><li>Skills for Science</li><li>Minor in Further Mathematics</li><li>GPA 4.15/5.0</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="experience" class="reveal">
-    <h2>Experience</h2>
-    <div class="item">
-      <h3>Hospitality Supervisor &amp; Team Management · Supawan Thai Food Limited, London</h3>
-      <div class="meta">Jan 2024 – Feb 2026</div>
-      <ul>
-        <li>Supervised daily operations and supported the team through busy service periods.</li>
-        <li>Resolved customer enquiries professionally and kept service standards high.</li>
-        <li>Handled cash, payments and end-of-shift procedures.</li>
-        <li>Trained new staff members.</li>
-      </ul>
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Two hospitality roles in London that built the people skills behind my software work.</p>
+      <div class="role">
+        <div><h3>Hospitality Supervisor &amp; Team Management</h3><div class="when">Supawan Thai Food Limited, London<br>Jan 2024 – Feb 2026</div></div>
+        <ul class="plain"><li>Supervised daily operations and supported the team through busy service periods.</li><li>Resolved customer enquiries professionally and kept service standards high.</li><li>Handled cash, payments and end-of-shift procedures.</li><li>Trained new staff members.</li></ul>
+      </div>
+      <div class="role">
+        <div><h3>Senior Bartender</h3><div class="when">Lahpet Burmese Food Limited, London<br>Aug 2024 – Aug 2025</div></div>
+        <ul class="plain"><li>Delivered excellent customer service in a busy, high-pressure environment.</li><li>Processed orders and payments accurately.</li><li>Recommended products and helped customers with menu choices.</li><li>Worked closely with the team to keep service efficient.</li></ul>
+      </div>
     </div>
-    <div class="item">
-      <h3>Senior Bartender · Lahpet Burmese Food Limited, London</h3>
-      <div class="meta">Aug 2024 – Aug 2025</div>
-      <ul>
-        <li>Delivered excellent customer service in a busy, high-pressure environment.</li>
-        <li>Processed orders and payments accurately.</li>
-        <li>Recommended products and helped customers with menu choices.</li>
-        <li>Worked closely with the team to keep service efficient.</li>
-      </ul>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">What I work with day to day.</p>
+      <div class="cols">
+        <div><h3>Languages</h3><ul class="plain"><li>Java</li><li>JavaScript</li><li>SQL</li><li>PHP</li></ul></div>
+        <div><h3>Web</h3><ul class="plain"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li></ul></div>
+        <div><h3>Concepts</h3><ul class="plain"><li>Object-Oriented Programming</li><li>Algorithms</li><li>Computer Systems &amp; Networking</li><li>Logic &amp; Discrete Mathematics</li><li>AI Research</li></ul></div>
+        <div><h3>Tools</h3><ul class="plain"><li>Git &amp; GitHub</li><li>VS Code</li><li>Jupyter Notebook</li><li>Wireshark</li></ul></div>
+        <div><h3>People</h3><ul class="plain"><li>Leadership</li><li>Team management</li><li>Problem solving</li><li>Communication</li><li>Critical thinking</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="sub">A few things people ask.</p>
+      <details><summary>What are you studying?</summary><p>A BSc in Computer Science at Queen Mary, University of London, from September 2025 to June 2028.</p></details>
+      <details><summary>What are you working on right now?</summary><p>My Operations Management System, a Java and SQL application for scheduling and task coordination in hospitality teams.</p></details>
+      <details><summary>Why hospitality, and how does it connect to software?</summary><p>I spent over two years supervising and serving in busy London restaurants. That gave me a clear picture of how scheduling and coordination break down in real teams, which is exactly what I'm trying to build software for.</p></details>
+      <details><summary>What technologies do you use?</summary><p>Java and SQL for application work, and HTML, CSS and JavaScript for the web. I use Git and GitHub for version control.</p></details>
     </div>
   </section>
 
   <section id="contact" class="reveal">
-    <h2>Contact</h2>
-    <p>I'm open to internships, placements and collaboration. Get in touch:</p>
-    <ul class="contact-list">
-      <li>Email: <a href="mailto:aungmyothet672@gmail.com">aungmyothet672@gmail.com</a></li>
-      <li>GitHub: <a href="https://github.com/aung-myyoo">github.com/aung-myyoo</a></li>
-      <li>LinkedIn: <a href="https://linkedin.com/in/aungmyyothet">linkedin.com/in/aungmyyothet</a></li>
-    </ul>
+    <div class="wrap two">
+      <h2>Let's talk</h2>
+      <div>
+        <p style="margin-top:0;font-family:var(--serif);font-size:1.5rem;line-height:1.35">I'm open to opportunities and collaboration. The quickest way to reach me is email.</p>
+        <div class="row" style="margin-top:24px">
+          <a class="btn solid" href="mailto:aungmyothet672@gmail.com">aungmyothet672@gmail.com</a>
+          <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer>© <span id="y"></span> Aung Myo Thet · London, UK</footer>
+<footer>
+  <div class="wrap">
+    <p class="big">Aung Myo Thet. Computer Science, London.</p>
+    <div class="cols">
+      <div><h3>Pages</h3><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
+      <div><h3>Code</h3><a href="https://github.com/aung-myyoo">GitHub</a><a href="https://github.com/aung-myyoo/weather-app">Weather App</a><a href="https://github.com/aung-myyoo/calculator">Calculator</a></div>
+      <div><h3>Contact</h3><a href="mailto:aungmyothet672@gmail.com">Email</a><a href="https://linkedin.com/in/aungmyyothet">LinkedIn</a></div>
+    </div>
+    <small>© <span id="y"></span> Aung Myo Thet</small>
+  </div>
+</footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
+
   const els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add('in'));
 
-  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    document.querySelectorAll('.proj').forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.cat !== b.dataset.f; });
-  }));
+  const track = document.getElementById('track'), slides = [...track.children];
+  const cur = document.getElementById('cur'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('tot').textContent = pad(slides.length);
+  const step = () => slides[0].getBoundingClientRect().width + 20;
+  const index = () => Math.min(slides.length - 1, Math.round(track.scrollLeft / step()));
+  function sync() {
+    cur.textContent = pad(index() + 1);
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+  window.addEventListener('resize', sync); sync();
 </script>
 </body>
 </html>
