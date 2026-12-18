@@ -101,31 +101,34 @@
   footer a { text-decoration: none; } footer a:hover { color: var(--text); }
 
   /* project viewer */
-  dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
+  dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); overflow: hidden; }
   dialog::backdrop { background: rgba(8,12,20,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: clamp(.5rem, 2vw, 2rem); }
-  .sheet { width: min(60rem, 100%); max-height: 100%; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1.5rem 5rem rgba(0,0,0,.35); animation: pop .25s ease both; overscroll-behavior: contain; }
+  .sheet { width: min(78rem, 100%); max-height: 100%; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; background: var(--bg); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1.5rem 5rem rgba(0,0,0,.35); animation: pop .25s ease both; overscroll-behavior: contain; }
+  dialog:focus, dialog:focus-visible, .sheet:focus, .sheet:focus-visible { outline: none; }
+  .sheet::-webkit-scrollbar, dialog::-webkit-scrollbar { display: none; }
   @keyframes pop { from { opacity: 0; transform: translateY(.75rem); } }
-  .sheet-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem .75rem 1.5rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .sheet-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: .55rem 1rem .55rem 1.5rem; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .pager { font: .8rem var(--mono); color: var(--faint); }
   .sbtns { display: flex; gap: .4rem; }
   .sbtns button { width: 2.2rem; height: 2.2rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
   .sbtns button:hover { border-color: var(--accent); }
-  .sbody { padding: clamp(1.25rem, 3vw, 2.5rem); }
-  .sbody h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.025em; margin-top: .5rem; }
-  .sbody .lede { color: var(--muted); font-size: 1.08rem; max-width: 42em; margin: .75rem 0 1rem; }
-  .label { font: 600 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 2rem 0 .9rem; }
-  .flow { list-style: none; margin: 0; padding: 0; counter-reset: s; max-width: 46em; }
-  .flow li { counter-increment: s; position: relative; padding: 0 0 1.5rem 3.4rem; }
+  .sbody { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(1rem, 2.2vw, 2.25rem); align-items: start; }
+  .scol .label:first-child, .mcol .label:first-of-type { margin-top: 0; }
+  .sbody h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -.025em; margin-top: .4rem; }
+  .sbody .lede { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 42em; margin: .6rem 0 .9rem; }
+  .label { font: 600 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 1.4rem 0 .75rem; }
+  .flow { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .flow li { counter-increment: s; position: relative; padding: 0 0 1rem 3.4rem; }
   .flow li:last-child { padding-bottom: 0; }
   .flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 600 .85rem var(--mono); }
   .flow li:not(:last-child)::after { content: ""; position: absolute; left: 1.1rem; top: 2.4rem; bottom: .2rem; width: 2px; margin-left: -1px; background: var(--line); }
   .flow b { display: block; font-weight: 650; margin: .15rem 0 .15rem; }
   .flow span { display: block; color: var(--muted); font-size: .95rem; line-height: 1.55; }
-  .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
   .feats li { position: relative; padding-left: 1.5rem; color: var(--muted); }
   .feats li::before { content: ""; position: absolute; left: .2rem; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
-  .note { margin: 1.5rem 0 0; padding: .8rem 1rem; background: var(--bg2); border-left: 3px solid var(--accent); border-radius: .25rem; color: var(--muted); font-size: .95rem; }
+  .note { margin: 1.1rem 0 0; padding: .65rem 1rem; background: var(--bg2); border-left: 3px solid var(--accent); border-radius: .25rem; color: var(--muted); font-size: .95rem; }
   .sfoot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
   @media (min-width: 1280px) {
@@ -139,6 +142,8 @@
     .skilltable { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
   }
   @media (max-width: 900px) {
+    .sbody { grid-template-columns: 1fr; gap: 0; }
+    .scol { margin-top: 2rem; }
     .intro, .sec { grid-template-columns: 1fr; }
     .sec { gap: 1.25rem; }
   }
@@ -319,16 +324,20 @@
         </div>
       </div>
       <div class="sbody">
-        <span class="status" id="dstate" style="margin-left:0"></span>
-        <h2 id="dtitle"></h2>
-        <p class="lede" id="dsummary"></p>
-        <div class="chips" id="dstack"></div>
-        <p class="label">How it works</p>
-        <ol class="flow" id="dsteps"></ol>
-        <p class="label">Highlights</p>
-        <ul class="feats" id="dfeats"></ul>
-        <p class="note" id="dnote"></p>
-        <div class="sfoot" id="dlinks"></div>
+        <div class="mcol">
+          <span class="status" id="dstate" style="margin-left:0"></span>
+          <h2 id="dtitle"></h2>
+          <p class="lede" id="dsummary"></p>
+          <div class="chips" id="dstack"></div>
+          <p class="label">Highlights</p>
+          <ul class="feats" id="dfeats"></ul>
+          <p class="note" id="dnote"></p>
+          <div class="sfoot" id="dlinks"></div>
+        </div>
+        <div class="scol">
+          <p class="label">How it works</p>
+          <ol class="flow" id="dsteps"></ol>
+        </div>
       </div>
     </div>
   </div>
