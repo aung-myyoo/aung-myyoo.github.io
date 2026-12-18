@@ -5,202 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aung Myo Thet | Portfolio</title>
 <meta name="description" content="Aung Myo Thet, BSc Computer Science student at Queen Mary, University of London. Java, SQL and web projects.">
-<meta name="theme-color" content="#14284b">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
   :root {
-    --bg: #f6f7f9; --surface: #ffffff; --surface2: #edf0f5; --text: #0f1b2d; --muted: #566478;
-    --line: #d8dee8; --accent: #1b3a6b; --accent2: #8a6a2f; --on-accent: #ffffff; --glow: rgba(27,58,107,.10);
-    --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --bg: #ffffff; --bg2: #f5f5f7; --text: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
+    --blue: #0071e3; --link: #0066cc; --on-blue: #ffffff;
+    --tile-a: #f5f5f7; --tile-b: #1d1d1f; --nav: rgba(255,255,255,.8);
+    --warm: #b64400; --shadow: 0 .5rem 2rem rgba(0,0,0,.08);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0a1220; --surface: #101a2e; --surface2: #16223a; --text: #e9eef6; --muted: #93a1b6;
-      --line: #1f2d47; --accent: #8fb2ee; --accent2: #d6b36a; --on-accent: #0a1426; --glow: rgba(143,178,238,.12); }
+    :root { --bg: #000000; --bg2: #161617; --text: #f5f5f7; --muted: #a1a1a6; --line: #424245;
+      --blue: #0a84ff; --link: #2997ff; --tile-a: #161617; --tile-b: #1d1d1f; --nav: rgba(22,22,23,.8);
+      --warm: #ff9f0a; --shadow: none; }
   }
   * { box-sizing: border-box; }
-  html { font-size: clamp(16px, 0.3vw + 12.5px, 24px); scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 var(--sans); overflow-x: hidden; overflow-wrap: break-word; }
+  html { font-size: clamp(16px, 0.28vw + 12.8px, 24px); scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.5 var(--font); letter-spacing: -.01em; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-wrap: break-word; }
   body:has(dialog[open]) { overflow: hidden; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(60rem 30rem at 85% -5%, var(--glow), transparent 70%), radial-gradient(40rem 25rem at -5% 30%, var(--glow), transparent 70%); }
+  h1, h2, h3, .lead, .tile p, .shead .summary, .center p { text-wrap: balance; }
   a { color: inherit; }
   svg { max-width: 100%; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .wrap { width: 100%; max-width: 100rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 4rem); }
-  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: .5rem; background: var(--surface); padding: .4rem .8rem; z-index: 30; }
+  button { font: inherit; color: inherit; letter-spacing: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 3.5vw, 3rem); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: .5rem; background: var(--bg); padding: .4rem .8rem; z-index: 60; }
 
-  /* nav */
-  .nav { position: sticky; top: .75rem; z-index: 20; padding: 0 clamp(.75rem, 3vw, 3rem); }
-  .nav .bar { max-width: 100rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--line); border-radius: 999px; padding: .5rem .5rem .5rem 1.25rem; }
-  .logo { display: flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
-  .logo i { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 .8rem var(--serif); font-style: normal; }
-  .nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-size: .92rem; }
-  .nav ul a { text-decoration: none; color: var(--muted); } .nav ul a:hover { color: var(--text); }
-  .cta { text-decoration: none; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: .55rem 1.2rem; border-radius: 999px; font-size: .9rem; white-space: nowrap; }
-  .cta:hover { filter: brightness(1.1); }
+  /* global nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 3rem; gap: 1rem; }
+  .logo { font-weight: 600; text-decoration: none; font-size: .95rem; }
+  .nav ul { list-style: none; display: flex; gap: clamp(1rem, 3vw, 2.5rem); margin: 0; padding: 0; font-size: .8rem; }
+  .nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; } .nav ul a:hover { color: var(--text); }
+  .nav .contactlink { font-size: .8rem; text-decoration: none; background: var(--blue); color: var(--on-blue); padding: .3rem .85rem; border-radius: 999px; white-space: nowrap; }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-top: clamp(3rem, 9vw, 9rem); padding-bottom: clamp(3rem, 8vw, 8rem); }
-  .tag { display: inline-flex; align-items: center; gap: .5rem; font: .8rem var(--mono); color: var(--accent); border: 1px solid var(--line); background: var(--surface); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.5rem; }
-  .tag::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px var(--glow); }
-  h1, h2 { font-family: var(--serif); }
-  h1 { font-size: clamp(2.6rem, 6vw, 6.6rem); line-height: 1.04; letter-spacing: -.025em; margin: 0; font-weight: 700; }
-  h1 em { font-style: italic; color: var(--accent2); }
-  .lead { color: var(--muted); font-size: clamp(1.05rem, .8vw + .8rem, 1.6rem); max-width: 38em; margin: 1.75rem 0 2.25rem; }
-  .row { display: flex; gap: .75rem; flex-wrap: wrap; }
-  .btn { display: inline-block; max-width: 100%; text-align: center; overflow-wrap: anywhere; text-decoration: none; padding: .85rem 1.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: .95rem; cursor: pointer; transition: transform .15s, border-color .15s; }
-  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .hero { text-align: center; padding: clamp(4rem, 11vw, 10rem) 0 clamp(2.5rem, 5vw, 5rem); }
+  .kicker { font-size: clamp(1rem, .6vw + .85rem, 1.5rem); font-weight: 600; color: var(--warm); margin: 0 0 .75rem; }
+  h1 { font-size: clamp(2.8rem, 8vw, 7.5rem); line-height: 1.03; letter-spacing: -.045em; font-weight: 700; margin: 0 auto; max-width: 14em; }
+  .grad { background: linear-gradient(92deg, #0071e3 0%, #7a5af8 50%, #e0457b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.15rem, 1.1vw + .9rem, 2rem); line-height: 1.3; font-weight: 400; color: var(--muted); max-width: 30em; margin: 1.5rem auto 0; letter-spacing: -.02em; }
+  .links { display: flex; gap: clamp(1rem, 3vw, 2.25rem); justify-content: center; flex-wrap: wrap; margin-top: 1.75rem; font-size: clamp(1.05rem, .5vw + .9rem, 1.45rem); }
+  .links a, .tlink { color: var(--link); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+  .links a::after, .tlink::after { content: " ›"; }
+  .links a:hover, .tlink:hover { text-decoration: underline; }
+  .pillbtn { display: inline-block; text-decoration: none; background: var(--blue); color: var(--on-blue); padding: .75rem 1.5rem; border-radius: 999px; font-size: 1.05rem; }
+  .pillbtn:hover { filter: brightness(1.1); }
+  .pillbtn.ghost { background: transparent; color: var(--link); border: 1px solid var(--link); }
 
-  .code { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 1.5rem 4rem -1.5rem rgba(10,20,40,.35); font-family: var(--mono); font-size: clamp(.78rem, .35vw + .62rem, 1.1rem); }
-  .code .dots { display: flex; gap: .4rem; padding: .85rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface2); align-items: center; color: var(--muted); }
-  .code .dots i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--line); }
-  .code .dots span { margin-left: .5rem; font-size: .85em; }
-  .code pre { margin: 0; padding: 1.25rem 1.4rem; line-height: 1.8; overflow-x: auto; white-space: pre-wrap; }
-  .k { color: var(--accent2); } .s { color: var(--accent); } .c { color: var(--muted); }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); overflow: hidden; }
-  .stats div { padding: 1.5rem; border-right: 1px solid var(--line); }
-  .stats div:last-child { border-right: 0; }
-  .stats b { display: block; font: 700 clamp(1.8rem, 3vw, 3.4rem)/1.1 var(--serif); letter-spacing: -.02em; }
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: clamp(1.5rem, 3vw, 3rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats div { padding: 0 .5rem; }
+  .stats b { display: block; font-size: clamp(1.9rem, 3.8vw, 4rem); letter-spacing: -.04em; font-weight: 700; line-height: 1.1; }
   .stats span { color: var(--muted); font-size: .9rem; }
 
-  section { padding: clamp(3.5rem, 8vw, 8rem) 0 0; }
-  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .eyebrow { font: .8rem var(--mono); color: var(--accent2); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .5rem; }
-  h2 { font-size: clamp(2rem, 4vw, 4.2rem); letter-spacing: -.02em; line-height: 1.08; margin: 0; font-weight: 700; }
-  h3 { margin: 0; letter-spacing: -.01em; }
-  .sub { color: var(--muted); max-width: 34em; margin: 0; }
+  section { padding: clamp(4rem, 9vw, 9rem) 0 0; }
+  .center { text-align: center; margin: 0 auto clamp(2rem, 4vw, 4rem); max-width: 40rem; }
+  h2 { font-size: clamp(2.1rem, 5vw, 4.6rem); line-height: 1.07; letter-spacing: -.04em; font-weight: 700; margin: 0; }
+  .center p { font-size: clamp(1.05rem, .7vw + .9rem, 1.5rem); color: var(--muted); margin: .75rem 0 0; letter-spacing: -.02em; line-height: 1.3; }
 
-  /* project grid */
-  .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(.75rem, 1.2vw, 1.5rem); }
-  .card { grid-column: span 6; background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.25rem, 2vw, 2.25rem); display: flex; flex-direction: column; gap: .9rem; position: relative; overflow: hidden; min-width: 0; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
-  .card.w7 { grid-column: span 7; } .card.w5 { grid-column: span 5; }
-  .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 1.5rem 3rem -1.5rem var(--glow); }
-  .card svg { width: 100%; height: auto; max-height: 11rem; aspect-ratio: 300 / 170; color: var(--text); }
-  .card.w7 svg { max-height: 13rem; }
-  .state { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); display: flex; align-items: center; gap: .5rem; }
-  .state.dev { color: var(--accent2); }
-  .state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
-  .card h3 { font: 700 clamp(1.25rem, 1.3vw + .8rem, 1.9rem)/1.15 var(--serif); }
-  .card p { margin: 0; color: var(--muted); }
-  .card .foot { margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; border-top: 1px solid var(--line); font-size: .85rem; }
+  /* tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.6rem, 1vw, 1.1rem); }
+  .tile { --t: var(--text); --m: var(--muted); --art: var(--text); position: relative; background: var(--tile-a); color: var(--t); border-radius: clamp(1.25rem, 2vw, 1.75rem); padding: clamp(1.5rem, 3vw, 3rem); min-height: clamp(26rem, 36vw, 38rem); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; cursor: pointer; transition: transform .35s cubic-bezier(.25,.1,.25,1); isolation: isolate; }
+  .tile.dark { --t: #f5f5f7; --m: #a1a1a6; --art: #f5f5f7; background: var(--tile-b); }
+  .tile:hover { transform: scale(1.012); }
+  .tile.span { grid-column: 1 / -1; }
+  .tile .state { font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--m); margin: 0 0 .5rem; text-transform: uppercase; }
+  .tile .state.dev { color: var(--warm); }
+  .tile h3 { font-size: clamp(1.6rem, 2.6vw, 3rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; margin: 0; }
+  .tile p { margin: .6rem 0 0; color: var(--m); max-width: 28em; font-size: clamp(1rem, .5vw + .85rem, 1.3rem); line-height: 1.3; letter-spacing: -.015em; }
+  .tile .art { flex: 1; width: 100%; display: grid; place-items: center; padding-top: 1.5rem; min-height: 10rem; }
+  .tile .art svg { width: 100%; max-width: 20rem; height: auto; color: var(--art); }
+  .tile.span .art svg { max-width: 24rem; }
+  .tile .plus { position: absolute; right: clamp(.9rem, 1.6vw, 1.5rem); bottom: clamp(.9rem, 1.6vw, 1.5rem); width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font-size: 1.35rem; line-height: 1; display: grid; place-items: center; cursor: pointer; transition: transform .25s; z-index: 2; }
+  .tile:hover .plus { transform: rotate(90deg); }
+  .tile .chips { justify-content: center; margin-top: 1rem; }
   .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
-  .chip { font: .75rem var(--mono); padding: .2rem .7rem; border-radius: 999px; background: var(--surface2); color: var(--muted); }
-  .how { background: none; border: 0; padding: 0; font-weight: 700; color: var(--accent); cursor: pointer; white-space: nowrap; }
-  .how::after { content: " →"; }
-  .card:hover .how { text-decoration: underline; text-underline-offset: 3px; }
+  .chip { font-size: .75rem; padding: .22rem .7rem; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); color: var(--m); }
+  .tile .chip { color: var(--m); }
 
-  /* showcase dialog */
+  /* modal sheet */
   dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
-  dialog::backdrop { background: rgba(6,12,24,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  dialog::backdrop { background: rgba(0,0,0,.5); backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); }
   .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: clamp(.5rem, 2vw, 2rem); }
-  .sheet { width: min(72rem, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: 0 2rem 6rem rgba(0,0,0,.45); animation: pop .25s ease both; overscroll-behavior: contain; }
-  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-  .sheet-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .85rem 1.1rem; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .pager { font: .85rem var(--mono); color: var(--muted); }
+  .sheet { width: min(66rem, 100%); max-height: 100%; overflow-y: auto; background: var(--bg); border-radius: clamp(1.25rem, 2vw, 1.75rem); box-shadow: 0 2rem 6rem rgba(0,0,0,.4); animation: pop .35s cubic-bezier(.25,.1,.25,1) both; overscroll-behavior: contain; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(1rem); } }
+  .sheet-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.1rem; background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+  .pager { font-size: .8rem; color: var(--muted); }
   .sbtns { display: flex; gap: .4rem; }
-  .sbtns button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface2); cursor: pointer; font-size: 1rem; }
-  .sbtns button:hover { border-color: var(--accent); }
-  .sbody { display: grid; grid-template-columns: .85fr 1.4fr; gap: clamp(1.25rem, 3vw, 3rem); padding: clamp(1.25rem, 3vw, 2.5rem); }
-  .side { display: flex; flex-direction: column; gap: 1rem; align-self: start; }
-  .side .art { background: var(--surface2); border-radius: 1rem; padding: 1.25rem; }
-  .side .art svg { width: 100%; height: auto; display: block; color: var(--text); }
-  .side h4 { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: .5rem 0 .4rem; font-weight: 400; }
-  .side .note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--accent2); padding-left: .8rem; margin: 0; }
-  .main h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); margin: .4rem 0 .75rem; }
-  .main .summary { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.75rem; }
-  .main h4 { font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent2); margin: 1.75rem 0 .9rem; font-weight: 400; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; }
-  .steps li::before { content: counter(s); width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 700 .85rem var(--mono); }
-  .steps b { display: block; font-family: var(--serif); font-size: 1.1rem; }
-  .steps span { color: var(--muted); }
-  .feats { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .3rem; }
-  .sheet .row { margin-top: .25rem; }
-  .sheet .btn { padding: .6rem 1.2rem; font-size: .9rem; }
+  .sbtns button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0; background: var(--bg2); cursor: pointer; font-size: 1rem; }
+  .sbtns button:hover { background: var(--line); }
+  .sbody { padding: clamp(1.25rem, 3vw, 3rem); padding-top: clamp(.5rem, 1.5vw, 1.5rem); }
+  .shead { text-align: center; max-width: 44rem; margin: 0 auto; }
+  .shead .state { font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-transform: uppercase; }
+  .shead .state.dev { color: var(--warm); }
+  .shead h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); margin: .35rem 0 .75rem; }
+  .shead .summary { color: var(--muted); font-size: clamp(1.05rem, .6vw + .9rem, 1.4rem); line-height: 1.3; margin: 0; letter-spacing: -.015em; }
+  .shead .chips { justify-content: center; margin-top: 1rem; }
+  .art2 { background: var(--bg2); border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); margin: 1.75rem auto 0; display: grid; place-items: center; }
+  .art2 svg { width: 100%; max-width: 20rem; height: auto; color: var(--text); }
+  .block-title { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.03em; font-weight: 700; margin: clamp(2rem, 4vw, 3.5rem) 0 1rem; text-align: center; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--bg2); border-radius: 1.1rem; padding: 1.25rem; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--blue); color: #fff; font-size: .85rem; font-weight: 600; margin-bottom: .75rem; }
+  .steps b { display: block; font-size: 1.1rem; letter-spacing: -.02em; margin-bottom: .25rem; }
+  .steps span { color: var(--muted); font-size: .95rem; line-height: 1.4; display: block; }
+  .feats { list-style: none; margin: 0 auto; padding: 0; max-width: 44rem; display: grid; gap: .6rem; }
+  .feats li { padding: .85rem 1rem .85rem 2.6rem; background: var(--bg2); border-radius: .9rem; position: relative; color: var(--text); }
+  .feats li::before { content: "✓"; position: absolute; left: 1rem; color: var(--blue); font-weight: 700; }
+  .note { text-align: center; color: var(--muted); font-size: .95rem; margin: 1.5rem 0 0; }
+  .sfoot { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
-  /* timeline */
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); }
-  .tl { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); display: grid; gap: 2rem; }
-  .tl li { position: relative; }
-  .tl li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px var(--glow); }
-  .tl .when { font: .8rem var(--mono); color: var(--accent2); }
-  .tl h3 { font: 700 1.25rem var(--serif); margin: .15rem 0 .1rem; }
-  .tl .where { color: var(--muted); margin-bottom: .5rem; }
-  .tl ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
-  .col-title { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 1.5rem; }
+  /* journey */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.6rem, 1vw, 1.1rem); }
+  .panel { background: var(--bg2); border-radius: clamp(1.25rem, 2vw, 1.75rem); padding: clamp(1.5rem, 3vw, 3rem); }
+  .panel h3 { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.5rem; }
+  .item { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .item:first-of-type { border-top: 0; padding-top: 0; } .item:last-child { padding-bottom: 0; }
+  .item .when { color: var(--warm); font-size: .8rem; font-weight: 600; }
+  .item h4 { margin: .2rem 0 .1rem; font-size: 1.35rem; letter-spacing: -.025em; line-height: 1.2; }
+  .item .where { color: var(--muted); margin-bottom: .6rem; }
+  .item ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; display: grid; gap: .2rem; }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.75rem, 1.2vw, 1.5rem); }
-  .skills > div { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem; }
-  .skills h3 { font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent2); margin-bottom: 1rem; }
-  .skills .chips { gap: .5rem; } .skills .chip { font-size: .85rem; color: var(--text); padding: .3rem .85rem; }
+  .skillgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.6rem, 1vw, 1.1rem); }
+  .skillgrid > div { background: var(--bg2); border-radius: 1.5rem; padding: 1.75rem; }
+  .skillgrid h3 { font-size: 1.15rem; letter-spacing: -.02em; margin: 0 0 1rem; }
+  .skillgrid .chip { font-size: .85rem; color: var(--text); background: var(--bg); padding: .3rem .85rem; }
 
-  .contact { text-align: center; padding: clamp(3rem, 8vw, 8rem) 0; }
-  .contact a.mail { display: inline-block; font: 700 clamp(1.4rem, 4vw, 4.6rem)/1.15 var(--serif); letter-spacing: -.02em; text-decoration: none; margin: 1.25rem 0 2rem; border-bottom: .08em solid var(--accent2); max-width: 100%; overflow-wrap: anywhere; }
-  .contact a.mail:hover { color: var(--accent); }
-  .contact .row { justify-content: center; }
-  footer { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+  .contact { text-align: center; padding: clamp(5rem, 10vw, 10rem) 0 clamp(4rem, 8vw, 8rem); }
+  .contact a.mail { display: inline-block; font-size: clamp(1.4rem, 4.4vw, 4.6rem); font-weight: 700; letter-spacing: -.04em; text-decoration: none; color: var(--link); margin: 1.25rem 0 1.5rem; max-width: 100%; overflow-wrap: anywhere; line-height: 1.1; }
+  .contact a.mail:hover { text-decoration: underline; }
+  footer { background: var(--bg2); color: var(--muted); font-size: .8rem; padding: 1.25rem 0 1.75rem; border-top: 1px solid var(--line); }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+  footer a { text-decoration: none; } footer a:hover { text-decoration: underline; }
 
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.25,.1,.25,1), transform .8s cubic-bezier(.25,.1,.25,1); }
   .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 1000px) {
-    .hero { grid-template-columns: 1fr; }
-    .card, .card.w7, .card.w5 { grid-column: span 6; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stats div:nth-child(2) { border-right: 0; } .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .cols, .sbody { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
+  @media (max-width: 860px) {
+    .tiles, .cols { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
     .nav ul { display: none; }
-    .card, .card.w7, .card.w5 { grid-column: span 12; }
-    .overlay { padding: 0; } .sheet { border-radius: 0; min-height: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .card, .btn, .sheet { transition: none; animation: none; } }
+  @media (max-width: 640px) { .overlay { padding: 0; } .sheet { border-radius: 0; min-height: 100%; } .tile { min-height: 24rem; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .tile, .plus, .sheet { transition: none; animation: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
-  <div class="bar">
-    <a class="logo" href="#top"><i>AM</i>Aung Myo Thet</a>
+  <div class="wrap">
+    <a class="logo" href="#top">Aung Myo Thet</a>
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#journey">Journey</a></li>
       <li><a href="#skills">Skills</a></li>
     </ul>
-    <a class="cta" href="#contact">Get in touch</a>
+    <a class="contactlink" href="#contact">Contact</a>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap hero" id="top">
-    <div>
-      <span class="tag">BSc Computer Science · London</span>
-      <h1>I build software that <em>solves real problems.</em></h1>
-      <p class="lead">Second-year Computer Science student at Queen Mary, building Java, SQL and web applications. I turn real-world workflows, like running a busy restaurant floor, into software people actually use.</p>
-      <div class="row">
-        <a class="btn primary" href="#work">See my work</a>
-        <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
-      </div>
-    </div>
-    <div class="code" aria-label="Profile summary">
-      <div class="dots"><i></i><i></i><i></i><span>aung.js</span></div>
-<pre><span class="k">const</span> aung = {
-  <span class="c">studying:</span> <span class="s">"BSc Computer Science"</span>,
-  <span class="c">at:</span>       <span class="s">"Queen Mary, University of London"</span>,
-  <span class="c">stack:</span>    [<span class="s">"Java"</span>, <span class="s">"SQL"</span>, <span class="s">"JavaScript"</span>],
-  <span class="c">building:</span> <span class="s">"Operations Management System"</span>,
-  <span class="c">based:</span>    <span class="s">"London, UK"</span>,
-};</pre>
+    <p class="kicker">Computer Science · Queen Mary, University of London</p>
+    <h1>Software that solves <span class="grad">real problems.</span></h1>
+    <p class="lead">I'm Aung Myo Thet, a second-year student who builds Java, SQL and web applications, and turns real-world workflows into software people actually use.</p>
+    <div class="links">
+      <a href="#work">See my work</a>
+      <a href="#contact">Get in touch</a>
     </div>
   </div>
 
@@ -215,79 +189,82 @@
 
   <section id="work" class="reveal">
     <div class="wrap">
-      <div class="head">
-        <div><p class="eyebrow">Selected work</p><h2>Things I've built</h2></div>
-        <p class="sub">Click any project to see how it works.</p>
-      </div>
-      <div class="bento">
+      <div class="center"><h2>Selected work.</h2><p>Click a project to see how it works.</p></div>
+      <div class="tiles">
 
-        <article class="card w7" data-id="luma" tabindex="0" role="button" aria-label="Luma: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Study plan window with checked tasks and a chat bubble">
-            <rect x="24" y="16" width="190" height="138" rx="12"/><path d="M24 44h190"/><circle cx="40" cy="30" r="3"/><circle cx="54" cy="30" r="3"/><circle cx="68" cy="30" r="3"/>
-            <path d="M44 66l6 6 10-12" stroke="var(--accent2)"/><path d="M72 66h110"/><path d="M44 92l6 6 10-12" stroke="var(--accent2)"/><path d="M72 92h90"/><circle cx="52" cy="122" r="6"/><path d="M72 122h100"/>
-            <path d="M228 70h50a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-30l-14 12v-12h-6a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z" stroke="var(--accent)"/><path d="M240 86h36M240 98h22" stroke="var(--accent)"/>
-          </svg>
+        <article class="tile dark span" data-id="luma" tabindex="0" role="button" aria-label="Luma: see how it works">
           <span class="state">Completed · used daily</span>
           <h3>Luma</h3>
-          <p>A private daily-learning platform I built for my own university modules. It plans each day, teaches through lessons, code challenges and quizzes, and has a built-in study assistant.</p>
-          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>A private study platform I built for my own modules. It plans each day, teaches through lessons, code challenges and quizzes, and has a built-in assistant.</p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Study plan window with checked tasks and a chat bubble">
+            <rect x="24" y="16" width="190" height="138" rx="12"/><path d="M24 44h190"/><circle cx="40" cy="30" r="3"/><circle cx="54" cy="30" r="3"/><circle cx="68" cy="30" r="3"/>
+            <path d="M44 66l6 6 10-12" stroke="#2997ff"/><path d="M72 66h110"/><path d="M44 92l6 6 10-12" stroke="#2997ff"/><path d="M72 92h90"/><circle cx="52" cy="122" r="6"/><path d="M72 122h100"/>
+            <path d="M228 70h50a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-30l-14 12v-12h-6a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z" stroke="#2997ff"/><path d="M240 86h36M240 98h22" stroke="#2997ff"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
-        <article class="card w5" data-id="ops" tabindex="0" role="button" aria-label="Operations Management System: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calendar grid with a clock">
-            <rect x="30" y="30" width="170" height="120" rx="10"/><path d="M30 62h170M70 30v-14M160 30v-14"/>
-            <path d="M52 86h24M92 86h24M132 86h24M52 112h24M92 112h24"/><circle cx="226" cy="118" r="38"/><path d="M226 96v22l16 10" stroke="var(--accent2)"/>
-          </svg>
+        <article class="tile" data-id="ops" tabindex="0" role="button" aria-label="Operations Management System: see how it works">
           <span class="state dev">In development</span>
           <h3>Operations Management System</h3>
-          <p>Software that improves hospitality operations and staff coordination, shaped by my own time supervising restaurant teams.</p>
-          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">OOP</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>Software that improves hospitality operations and staff coordination.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">OOP</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calendar grid with a clock">
+            <rect x="30" y="30" width="170" height="120" rx="10"/><path d="M30 62h170M70 30v-14M160 30v-14"/>
+            <path d="M52 86h24M92 86h24M132 86h24M52 112h24M92 112h24"/><circle cx="226" cy="118" r="38"/><path d="M226 96v22l16 10" stroke="#0071e3"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
-        <article class="card w5" data-id="student" tabindex="0" role="button" aria-label="Student Management System: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Database cylinder with a record list">
-            <ellipse cx="90" cy="40" rx="55" ry="16"/><path d="M35 40v80c0 9 25 16 55 16s55-7 55-16V40M35 80c0 9 25 16 55 16s55-7 55-16"/>
-            <path d="M180 50h90M180 80h90M180 110h60"/><circle cx="170" cy="50" r="2" fill="var(--accent2)" stroke="var(--accent2)"/><circle cx="170" cy="80" r="2" fill="var(--accent2)" stroke="var(--accent2)"/><circle cx="170" cy="110" r="2" fill="var(--accent2)" stroke="var(--accent2)"/>
-          </svg>
+        <article class="tile dark" data-id="student" tabindex="0" role="button" aria-label="Student Management System: see how it works">
           <span class="state">Completed</span>
           <h3>Student Management System</h3>
-          <p>A console-based application for managing student records from start to finish.</p>
-          <div class="foot"><div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">CRUD</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>A console app for managing student records, end to end.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">CRUD</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Database cylinder with a record list">
+            <ellipse cx="90" cy="40" rx="55" ry="16"/><path d="M35 40v80c0 9 25 16 55 16s55-7 55-16V40M35 80c0 9 25 16 55 16s55-7 55-16"/>
+            <path d="M180 50h90M180 80h90M180 110h60"/><circle cx="170" cy="50" r="2" fill="#2997ff" stroke="#2997ff"/><circle cx="170" cy="80" r="2" fill="#2997ff" stroke="#2997ff"/><circle cx="170" cy="110" r="2" fill="#2997ff" stroke="#2997ff"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
-        <article class="card w7" data-id="weather" tabindex="0" role="button" aria-label="Weather App: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sun behind a cloud">
-            <circle cx="110" cy="70" r="28" stroke="var(--accent2)"/><path d="M110 22v10M62 70H52M76 36l7 7M144 36l-7 7"/>
-            <path d="M120 130h110a28 28 0 0 0 0-56 38 38 0 0 0-72 8 24 24 0 0 0-38 48z" fill="var(--surface)"/>
-          </svg>
+        <article class="tile" data-id="weather" tabindex="0" role="button" aria-label="Weather App: see how it works">
           <span class="state">Completed</span>
           <h3>Weather App</h3>
-          <p>Search any city for current conditions and a four-day forecast, powered by the free Open-Meteo API.</p>
-          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">API</span><span class="chip">CSS</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>Search any city for current conditions and a four-day forecast.</p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">API</span><span class="chip">CSS</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sun behind a cloud">
+            <circle cx="110" cy="70" r="28" stroke="#0071e3"/><path d="M110 22v10M62 70H52M76 36l7 7M144 36l-7 7"/>
+            <path d="M120 130h110a28 28 0 0 0 0-56 38 38 0 0 0-72 8 24 24 0 0 0-38 48z" fill="var(--tile-a)"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
-        <article class="card w7" data-id="calc" tabindex="0" role="button" aria-label="Calculator: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calculator keypad">
-            <rect x="85" y="12" width="130" height="146" rx="12"/><rect x="100" y="26" width="100" height="30" rx="5"/>
-            <circle cx="112" cy="82" r="6"/><circle cx="150" cy="82" r="6"/><circle cx="188" cy="82" r="6"/>
-            <circle cx="112" cy="106" r="6"/><circle cx="150" cy="106" r="6"/><circle cx="188" cy="106" r="6" stroke="var(--accent2)"/>
-            <circle cx="112" cy="130" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="188" cy="130" r="6" stroke="var(--accent2)"/>
-          </svg>
+        <article class="tile" data-id="calc" tabindex="0" role="button" aria-label="Calculator: see how it works">
           <span class="state">Completed</span>
           <h3>Calculator</h3>
-          <p>A clean, responsive calculator with percentages, sign toggling, decimals and full keyboard input.</p>
-          <div class="foot"><div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS Grid</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>Percentages, decimals and full keyboard input in a clean layout.</p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS Grid</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calculator keypad">
+            <rect x="85" y="12" width="130" height="146" rx="12"/><rect x="100" y="26" width="100" height="30" rx="5"/>
+            <circle cx="112" cy="82" r="6"/><circle cx="150" cy="82" r="6"/><circle cx="188" cy="82" r="6"/>
+            <circle cx="112" cy="106" r="6"/><circle cx="150" cy="106" r="6"/><circle cx="188" cy="106" r="6" stroke="#0071e3"/>
+            <circle cx="112" cy="130" r="6"/><circle cx="150" cy="130" r="6"/><circle cx="188" cy="130" r="6" stroke="#0071e3"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
-        <article class="card w5" data-id="site" tabindex="0" role="button" aria-label="Personal Portfolio: see how it works">
-          <svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Browser window with code brackets">
-            <rect x="30" y="20" width="240" height="130" rx="10"/><path d="M30 48h240"/><circle cx="48" cy="34" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="76" cy="34" r="3"/>
-            <path d="M120 78l-26 22 26 22M180 78l26 22-26 22"/><path d="M164 72l-28 56" stroke="var(--accent2)"/>
-          </svg>
+        <article class="tile dark span" data-id="site" tabindex="0" role="button" aria-label="Personal Portfolio: see how it works">
           <span class="state">Completed</span>
           <h3>Personal Portfolio</h3>
-          <p>This site: responsive, accessible, light and dark themes, no frameworks.</p>
-          <div class="foot"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div><button class="how" tabindex="-1">How it works</button></div>
+          <p>This site. Responsive, accessible, light and dark themes, no frameworks.</p>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          <div class="art"><svg viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Browser window with code brackets">
+            <rect x="30" y="20" width="240" height="130" rx="10"/><path d="M30 48h240"/><circle cx="48" cy="34" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="76" cy="34" r="3"/>
+            <path d="M120 78l-26 22 26 22M180 78l26 22-26 22"/><path d="M164 72l-28 56" stroke="#2997ff"/>
+          </svg></div>
+          <button class="plus" tabindex="-1" aria-hidden="true">+</button>
         </article>
 
       </div>
@@ -296,26 +273,21 @@
 
   <section id="journey" class="reveal">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">Journey</p><h2>Study and work</h2></div>
-        <p class="sub">From foundation maths and physics to a Computer Science degree, with two years leading teams in London restaurants along the way.</p></div>
+      <div class="center"><h2>Study and work.</h2><p>From foundation maths and physics to a Computer Science degree, with two years leading restaurant teams along the way.</p></div>
       <div class="cols">
-        <div>
-          <p class="col-title">Education</p>
-          <ul class="tl">
-            <li><span class="when">Sep 2025 – Jun 2028</span><h3>BSc Computer Science</h3><div class="where">Queen Mary, University of London</div>
-              <ul><li>Object-Oriented and Procedural Programming</li><li>Computer Systems &amp; Networking</li><li>Logic &amp; Discrete Structures</li><li>Web Development</li><li>Information Systems Analysis</li></ul></li>
-            <li><span class="when">Jan 2024 – Sep 2024</span><h3>International Foundation Programme</h3><div class="where">ONCAMPUS London South Bank University</div>
-              <ul><li>Physics, Mathematics, Skills for Science</li><li>Minor in Further Mathematics</li><li>GPA 4.15/5.0</li></ul></li>
-          </ul>
+        <div class="panel">
+          <h3>Education</h3>
+          <div class="item"><span class="when">Sep 2025 – Jun 2028</span><h4>BSc Computer Science</h4><div class="where">Queen Mary, University of London</div>
+            <ul><li>Object-Oriented and Procedural Programming</li><li>Computer Systems &amp; Networking</li><li>Logic &amp; Discrete Structures</li><li>Web Development</li><li>Information Systems Analysis</li></ul></div>
+          <div class="item"><span class="when">Jan 2024 – Sep 2024</span><h4>International Foundation Programme</h4><div class="where">ONCAMPUS London South Bank University</div>
+            <ul><li>Physics, Mathematics, Skills for Science</li><li>Minor in Further Mathematics</li><li>GPA 4.15/5.0</li></ul></div>
         </div>
-        <div>
-          <p class="col-title">Experience</p>
-          <ul class="tl">
-            <li><span class="when">Jan 2024 – Feb 2026</span><h3>Hospitality Supervisor &amp; Team Management</h3><div class="where">Supawan Thai Food Limited, London</div>
-              <ul><li>Supervised daily operations and supported the team through busy service periods</li><li>Resolved customer enquiries and kept service standards high</li><li>Handled cash, payments and end-of-shift procedures</li><li>Trained new staff members</li></ul></li>
-            <li><span class="when">Aug 2024 – Aug 2025</span><h3>Senior Bartender</h3><div class="where">Lahpet Burmese Food Limited, London</div>
-              <ul><li>Delivered excellent service in a busy, high-pressure environment</li><li>Processed orders and payments accurately</li><li>Recommended products and helped customers choose</li><li>Worked closely with the team to keep service efficient</li></ul></li>
-          </ul>
+        <div class="panel">
+          <h3>Experience</h3>
+          <div class="item"><span class="when">Jan 2024 – Feb 2026</span><h4>Hospitality Supervisor &amp; Team Management</h4><div class="where">Supawan Thai Food Limited, London</div>
+            <ul><li>Supervised daily operations and supported the team through busy service periods</li><li>Resolved customer enquiries and kept service standards high</li><li>Handled cash, payments and end-of-shift procedures</li><li>Trained new staff members</li></ul></div>
+          <div class="item"><span class="when">Aug 2024 – Aug 2025</span><h4>Senior Bartender</h4><div class="where">Lahpet Burmese Food Limited, London</div>
+            <ul><li>Delivered excellent service in a busy, high-pressure environment</li><li>Processed orders and payments accurately</li><li>Recommended products and helped customers choose</li><li>Worked closely with the team to keep service efficient</li></ul></div>
         </div>
       </div>
     </div>
@@ -323,8 +295,8 @@
 
   <section id="skills" class="reveal">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">Toolkit</p><h2>Skills</h2></div><p class="sub">What I work with day to day.</p></div>
-      <div class="skills">
+      <div class="center"><h2>Skills.</h2><p>What I work with day to day.</p></div>
+      <div class="skillgrid">
         <div><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">PHP</span></div></div>
         <div><h3>Web</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span></div></div>
         <div><h3>Concepts</h3><div class="chips"><span class="chip">Object-Oriented Programming</span><span class="chip">Algorithms</span><span class="chip">Computer Systems</span><span class="chip">Networking</span><span class="chip">Logic &amp; Discrete Maths</span><span class="chip">AI Research</span></div></div>
@@ -336,12 +308,11 @@
 
   <section id="contact" class="reveal">
     <div class="wrap contact">
-      <p class="eyebrow">Contact</p>
       <h2>Let's build something.</h2>
       <a class="mail" href="mailto:aungmyothet672@gmail.com">aungmyothet672@gmail.com</a>
-      <div class="row">
-        <a class="btn" href="https://github.com/aung-myyoo">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
+      <div class="links">
+        <a href="https://github.com/aung-myyoo">GitHub</a>
+        <a href="https://linkedin.com/in/aungmyyothet">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -366,21 +337,19 @@
         </div>
       </div>
       <div class="sbody">
-        <div class="side">
-          <div class="art" id="dart"></div>
-          <div><h4>Built with</h4><div class="chips" id="dstack"></div></div>
-          <div id="dnotewrap"><p class="note" id="dnote"></p></div>
-          <div class="row" id="dlinks"></div>
-        </div>
-        <div class="main">
+        <div class="shead">
           <span class="state" id="dstate"></span>
           <h2 id="dtitle"></h2>
           <p class="summary" id="dsummary"></p>
-          <h4>How it works</h4>
-          <ol class="steps" id="dsteps"></ol>
-          <h4>Highlights</h4>
-          <ul class="feats" id="dfeats"></ul>
+          <div class="chips" id="dstack"></div>
         </div>
+        <div class="art2" id="dart"></div>
+        <h3 class="block-title">How it works</h3>
+        <ol class="steps" id="dsteps"></ol>
+        <h3 class="block-title">Highlights</h3>
+        <ul class="feats" id="dfeats"></ul>
+        <p class="note" id="dnote"></p>
+        <div class="sfoot" id="dlinks"></div>
       </div>
     </div>
   </div>
@@ -466,20 +435,22 @@
   function render(i) {
     cur = (i + order.length) % order.length;
     const id = order[cur], p = P[id];
-    $('pager').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+    $('pager').textContent = (cur + 1) + ' of ' + order.length;
     $('dtitle').textContent = p.title;
     $('dsummary').textContent = p.summary;
     const st = $('dstate'); st.textContent = p.state; st.className = 'state' + (p.dev ? ' dev' : '');
-    const art = $('dart'); art.replaceChildren(document.querySelector(`.card[data-id="${id}"] svg`).cloneNode(true));
+    const svg = document.querySelector(`.tile[data-id="${id}"] svg`).cloneNode(true);
+    svg.querySelectorAll('[fill="var(--tile-a)"]').forEach(n => n.setAttribute('fill', 'var(--bg2)'));
+    $('dart').replaceChildren(svg);
     $('dstack').replaceChildren(...p.stack.map(s => el('span', s, 'chip')));
-    $('dnotewrap').hidden = !p.note; $('dnote').textContent = p.note || '';
-    $('dlinks').replaceChildren(...p.links.map(([n, u]) => { const a = el('a', n, 'btn primary'); a.href = u; return a; }));
-    $('dsteps').replaceChildren(...p.steps.map(([h, t]) => { const li = el('li'); const d = el('div'); d.append(el('b', h), el('span', t)); li.append(d); return li; }));
+    $('dnote').hidden = !p.note; $('dnote').textContent = p.note || '';
+    $('dlinks').replaceChildren(...p.links.map(([n, u]) => { const a = el('a', n, 'pillbtn'); a.href = u; return a; }));
+    $('dsteps').replaceChildren(...p.steps.map(([h, t]) => { const li = el('li'); li.append(el('b', h), el('span', t)); return li; }));
     $('dfeats').replaceChildren(...p.feats.map(f => el('li', f)));
     dlg.querySelector('.sheet').scrollTop = 0;
   }
   function open(i, from) { opener = from; render(i); if (!dlg.open) dlg.showModal(); }
-  document.querySelectorAll('.card').forEach(c => {
+  document.querySelectorAll('.tile').forEach(c => {
     const go = () => open(order.indexOf(c.dataset.id), c);
     c.addEventListener('click', go);
     c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
