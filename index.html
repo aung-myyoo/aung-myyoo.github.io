@@ -145,6 +145,10 @@
   .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
   .feats li { position: relative; padding-left: 1.5rem; color: var(--muted); }
   .feats li::before { content: ""; position: absolute; left: .2rem; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+  .decs { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .decs li { border-left: 2px solid var(--line); padding-left: 1rem; }
+  .decs b { display: block; font-weight: 650; margin-bottom: .15rem; }
+  .decs span { display: block; color: var(--muted); font-size: .95rem; line-height: 1.55; }
   .note { margin: 1.1rem 0 0; padding: .65rem 1rem; background: var(--bg2); border-left: 3px solid var(--accent); border-radius: .25rem; color: var(--muted); font-size: .95rem; }
   .sfoot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
@@ -267,6 +271,10 @@
         <div class="scol">
           <p class="label">How it works</p>
           <ol class="flow" id="dsteps"></ol>
+          <p class="label" id="ddeclabel">Engineering decisions</p>
+          <ul class="decs" id="ddecs"></ul>
+          <p class="label" id="dnextlabel">What I would improve next</p>
+          <ul class="feats" id="dnextlist"></ul>
         </div>
       </div>
     </div>
@@ -379,7 +387,41 @@
     "Covers my Year 2 modules, with Year 1 modules available for revision",
     "Lecture recordings get a written digest so I can read instead of watching",
     "Keyboard shortcuts for the assistant, code tests and the video player",
-    "Keeps AI out of lab sheets and exams: it gives original warm-ups instead of answers"
+    "Keeps AI out of lab sheets and exams: it gives original warm-ups instead of answers",
+    "About 28,000 lines across JavaScript, CSS and HTML, a Python server and a small Swift notifier"
+   ],
+   "decisions": [
+    [
+     "Lesson content is data, separate from the code that shows it",
+     "Adding a module means adding data files, not new logic. The trade-off is that every module has to follow one consistent lesson format."
+    ],
+    [
+     "Local-first: the server only listens on my own computer",
+     "My study data stays private, there is nothing to host and it works offline. The trade-off is a single device, so progress is backed up to disk every day."
+    ],
+    [
+     "Streaks are calculated from recorded activity, not stored",
+     "A stored streak can drift from the real history. Calculating it on read keeps it correct."
+    ],
+    [
+     "SQL and Python run inside the browser",
+     "Code challenges give instant feedback with hidden tests and no server round trip. The cost is a larger first load, reduced by caching."
+    ],
+    [
+     "A separate background process rings the alarms",
+     "Reminders have to fire when the window is closed, so they cannot live in the page. The cost is a second process to keep running."
+    ],
+    [
+     "The assistant is kept away from assessed work",
+     "Lab sheets and exams must be my own work, so it gives original warm-ups instead of answers. This needed explicit rules in its prompt."
+    ]
+   ],
+   "next": [
+    "Add automated tests for the scoring and planning logic",
+    "Split the 5,000-line main script into ES modules with a build step",
+    "Split the server into routes, services and configuration",
+    "Move progress from localStorage to SQLite, with migrations and safer backups",
+    "Put the project under git with automatic test runs"
    ],
    "note": "Luma is private and runs only on my own computer. I'm happy to demo it.",
    "links": []
@@ -860,6 +902,10 @@ function viewRender(i) {
   $('#dnote').hidden = !p.note; $('#dnote').textContent = p.note || '';
   $('#dlinks').replaceChildren(...(p.links || []).map(([n2, u]) => h('a', { class: 'btn primary', href: safeUrl(u) }, n2)));
   $('#dsteps').replaceChildren(...(p.steps || []).map(([a, b]) => h('li', {}, h('b', {}, a), h('span', {}, b))));
+  $('#ddecs').replaceChildren(...(p.decisions || []).map(([a, b]) => h('li', {}, h('b', {}, a), h('span', {}, b))));
+  $('#ddeclabel').hidden = !(p.decisions || []).length;
+  $('#dnextlist').replaceChildren(...(p.next || []).map(f => h('li', {}, f)));
+  $('#dnextlabel').hidden = !(p.next || []).length;
   dlg.querySelector('.sheet').scrollTop = 0;
 }
 function openView(i, from) { opener = from; viewRender(i); if (!dlg.open) dlg.showModal(); }
@@ -910,6 +956,8 @@ const PROJECT_FIELDS = [
   { key: 'stack', label: 'Built with (walkthrough)', type: 'csv', hint: 'Comma separated. Leave empty to reuse the list tags.' },
   { key: 'steps', label: 'How it works', type: 'pairs', rows: 7, hint: 'One step per line: Heading | Description' },
   { key: 'feats', label: 'Highlights', type: 'lines', rows: 5, hint: 'One per line' },
+  { key: 'decisions', label: 'Engineering decisions (optional)', type: 'pairs', rows: 5, hint: 'One per line: Decision | Why I chose it and the trade-off' },
+  { key: 'next', label: 'What I would improve next (optional)', type: 'lines', rows: 4, hint: 'One per line' },
   { key: 'note', label: 'Note (optional)', type: 'text' },
   { key: 'links', label: 'Links', type: 'pairs', rows: 3, hint: 'One per line: Label | https://…' }
 ];
